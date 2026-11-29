@@ -53,6 +53,8 @@ python3 tools/build-standalone.py
 
 小吃关卡包可直接打开 `snacks/play.html`，或通过选关入口 `snacks/index.html` 开始；离线整包为 `snacks/offline.html`。重新生成及打包方法见[关卡包说明](docs/snack-campaign.md)。
 
+本地批量验收可运行 `node qa/accept-levels.mjs`，默认检查二十关并输出 `/tmp/magic-fever-acceptance.json`，记录消除后的地图、锁区、弹药与底部目标。支持单关 JSON 和 `--search` 重新寻路，无需浏览器或额外依赖；用一条合法路径验证可解性。命令和验收边界见 [qa/README.md](qa/README.md)。
+
 ## 来源与许可
 
 首关地图来自用户提供的实现文件；该文件的内部注释注明地图依据录像提取。仓库未发现 AI 生成水印。
