@@ -156,7 +156,13 @@
   const customLevel = customRaw ? MFLevel.validateLevel(customRaw) : null;
   if (customLevel) LEVELS.splice(0, LEVELS.length, customLevel);
 
-  const META_TOTAL = 7;   // 通关面板 meta 进度条分母（原作录像 1/7）
+  const campaignRaw = window.__MF_CAMPAIGN || null;
+  if (campaignRaw && !customLevel) {
+    if (!Array.isArray(campaignRaw) || !campaignRaw.length) throw Error('关卡包为空');
+    LEVELS.splice(0, LEVELS.length, ...campaignRaw.map(level=>MFLevel.validateLevel(level)));
+  }
+  const isCampaign = !!campaignRaw && !customLevel;
+  const META_TOTAL = isCampaign ? LEVELS.length : 7;   // 通关面板 meta 进度条分母（原作录像 1/7）
 
   // ---------- 表现开关（新表现均可单独关闭；?classic=1 一键回退旧表现） ----------
   const CLASSIC = /[?&]classic=1/.test(playLocation.search);
@@ -795,13 +801,14 @@
   // 传送带整体提速 50%；终局（剩余巫师全部在带上且至少一名有可消除目标）提速到 200 px/s
   const BELT_BOOST = 1.5, BELT_RUSH = 200 / BELT_SPEED;
   let beltOffset = 0;
-  function beltPosition(i, offset = beltOffset) {
-    return BELT_LEFT + ((i * BELT_LENGTH / 5 + offset) % BELT_LENGTH + BELT_LENGTH) % BELT_LENGTH;
+  function beltPosition(i, offset = beltOffset, capacity = 5) {
+    return BELT_LEFT + ((i * BELT_LENGTH / capacity + offset) % BELT_LENGTH + BELT_LENGTH) % BELT_LENGTH;
   }
-  function makeBelt() {
+  let beltMesh = null;
+  function makeBelt(capacity = 5) {
     // 纹理周期 = 一整圈传送带，正好均分五块区域，每块跟着对应槽位一起走
     const TW = 1024, TH = 128;            // 2 的幂，保证 RepeatWrapping 兼容
-    const UNIT = TW / 5;
+    const UNIT = TW / capacity;
     const c = document.createElement("canvas"); c.width = TW; c.height = TH;
     const g = c.getContext("2d");
 
@@ -822,18 +829,19 @@
     }
 
     // 区域 i 的中心对准槽位 i；i=0 的色块跨过纹理接缝，左右各补一份
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < capacity; i++) {
       for (let s = -1; s <= 1; s++) band(i * UNIT - UNIT / 2 + s * TW, i % 2 === 0);
     }
-    for (let i = 0; i < 5; i++) seam((i + 0.5) * UNIT);
+    for (let i = 0; i < capacity; i++) seam((i + 0.5) * UNIT);
 
     const tex = new THREE.CanvasTexture(c); tex.wrapS = THREE.RepeatWrapping;
     tex.repeat.x = W / BELT_LENGTH;
+    if (beltMesh) { const previous=beltMesh.material.map; beltMesh.material.map=tex; previous.dispose(); return tex; }
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(W, 64), new THREE.MeshBasicMaterial({map:tex,depthTest:false}));
-    mesh.position.set(0, wy(SLOT_Y + 7), -25); mesh.renderOrder = -90; scene.add(mesh);
+    mesh.position.set(0, wy(SLOT_Y + 7), -25); mesh.renderOrder = -90; scene.add(mesh); beltMesh=mesh;
     return tex;
   }
-  const beltTexture = makeBelt();
+  let beltTexture = makeBelt();
   function syncBeltTexture() {
     beltTexture.offset.x = (-BELT_LEFT - beltOffset) / BELT_LENGTH;
   }
@@ -1010,7 +1018,7 @@
 
   const wizards = [];   // {mesh, slot|null, state: 'ground'|'slot'|'leaving'|'gone', ...}
 
-  function slotPos(i) { return { x: beltPosition(i), y: SLOT_Y }; }
+  function slotPos(i) { return { x: beltPosition(i, beltOffset, state.slots.length), y: SLOT_Y }; }
 
   function columnUnderWizard(w) {
     const x = w.mesh.position.x + W / 2;
@@ -1036,9 +1044,9 @@
     const rate = beltRush() ? BELT_RUSH : BELT_BOOST;
     beltOffset = (beltOffset + BELT_SPEED * rate * dt) % BELT_LENGTH;
     syncBeltTexture();
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < state.slots.length; i++) {
       const w = state.slots[i]; if (!w) continue;
-      const x = wx(beltPosition(i));
+      const x = wx(beltPosition(i, beltOffset, state.slots.length));
       if (w.moving) w.target.x = x;
       else w.mesh.position.x = x;
     }
@@ -1176,15 +1184,15 @@
 
   function shelfCount() {
     let n = 0;
-    for (let i = 0; i < 5; i++) if (state.slots[i]) n++;
+    for (let i = 0; i < state.slots.length; i++) if (state.slots[i]) n++;
     return n;
   }
 
   function updateCounter() {
     const n = shelfCount();
     const el = document.getElementById("countTxt");
-    el.textContent = n + "/5";
-    el.className = n >= 5 ? "full" : "";
+    el.textContent = n + "/" + state.slots.length;
+    el.className = n >= state.slots.length ? "full" : "";
   }
 
   function legalColumnsForColor(colorKey) {
@@ -1197,7 +1205,7 @@
   }
 
   function anyLegalMove() {
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < state.slots.length; i++) {
       const w = state.slots[i];
       if (!w || w.mesh.userData.charges <= 0) continue;
       if (legalColumnsForColor(w.mesh.userData.colorKey).length > 0) return true;
@@ -1223,6 +1231,8 @@
     state.over = false;
     state.running = true;
     state.slots = [null, null, null, null, null];
+    state.props = {expand:1, summon:1, laser:1}; state.propMode=null; state.propTarget=null; state.propLog=[]; state.stalled=false;
+    beltTexture=makeBelt(); syncBeltTexture();
     state.queue = [];
     state.pendingBoarding = null;
     state.rearranging = false;
@@ -1230,9 +1240,10 @@
     hideOverlay();
 
     const lv = LEVELS[n % LEVELS.length];
-    document.getElementById("levelTag").textContent = customLevel ? customLevel.name.slice(0,20) : lv.locks ? lv.name : "Level " + (n + 1);
+    document.getElementById("levelTag").textContent = isCampaign ? (n+1)+"/"+LEVELS.length+" · "+lv.name : customLevel ? customLevel.name.slice(0,20) : lv.locks ? lv.name : "Level " + (n + 1);
     buildBoard(lv.map);
     setupLocks(lv.locks || []);
+    state.initialPixels=aliveCount;renderPropUI();
 
     // 按颜色统计连通块数量 → 每个连通块需要一次施法
     const compCount = {};
@@ -1293,6 +1304,93 @@
     document.getElementById("hint").classList.remove("show");
   }
 
+  function propsSettled() {
+    return state.running && !state.over && !state.pendingBoarding && !state.rearranging && simT >= resolveUntil && !wizards.some(w=>w.moving);
+  }
+  function laserTargets() {
+    const targets=[];
+    for(let x=0;x<NX;x++){const hit=attackTarget(x);if(hit&&!hit.lock&&grid[hit.k].alive)targets.push(hit.k);}
+    return targets;
+  }
+  function propStatus(name) {
+    if(!state.props || !state.props[name])return {ok:false,hint:'本关已使用此道具'};
+    if(!propsSettled())return {ok:false,hint:'请等待登带和施法效果结束'};
+    if(name==='expand')return {ok:state.slots.length===5&&shelfCount()===5&&!anyLegalMove(),hint:'五槽满员且所有在带法师均无可施法目标时可扩容'};
+    if(name==='summon')return {ok:state.queue.some(w=>boardingStatus(w,true).ok),hint:'需要可用空位；绑定法师需要两个空位'};
+    if(name==='laser')return {ok:laserTargets().length>0,hint:'没有底部可达像素；激光不能穿过锁区'};
+    return {ok:false,hint:'未知道具'};
+  }
+  function logProp(name,target) {
+    state.propLog.push({time:+simT.toFixed(6),name,target,progress:1-aliveCount/state.initialPixels,capacity:state.slots.length});
+    state.props[name]--;state.stalled=false;
+  }
+  function cancelProp() {state.propMode=null;state.propTarget=null;renderPropUI();}
+  function useProp(name,target) {
+    if(state.propMode&&state.propMode!==name)return false;
+    const status=propStatus(name);
+    if(!status.ok){showHint(status.hint);return false;}
+    if(name==='expand') {
+      const old=state.slots.slice();let cut=0;
+      while(cut<old.length&&partnerOf(old[cut])===old[(cut+old.length-1)%old.length])cut++;
+      state.slots=old.map((_,i)=>old[(cut+i)%old.length]).concat(null);
+      beltTexture=makeBelt(6);syncBeltTexture();
+      state.slots.forEach((w,i)=>{if(w)placeInSlot(w,i,true);});
+      logProp(name,null);updateCounter();showHint('本关传送带已增加为六格');
+    } else if(name==='summon') {
+      if(!target){state.propMode=name;state.propTarget=null;showHint('点击任意地面法师；绑定成员整对召唤');renderPropUI();return true;}
+      if(!state.queue.includes(target)||!sendToSlot(target,true))return false;
+      logProp(name,target.id);cancelProp();
+    } else if(name==='laser') {
+      if(target===undefined){state.propMode=name;state.propTarget=null;showHint('点击高亮像素预览，再点同一目标确认');renderPropUI();return true;}
+      if(!laserTargets().includes(target))return false;
+      if(state.propTarget!==target){state.propMode=name;state.propTarget=target;renderPropUI();showHint('预览区域已高亮，再点目标确认；也可取消');return true;}
+      const col=target%NX;
+      const shooter={state:'slot',slot:null,moving:false,mesh:{position:{x:BX+(col+.5)*CW-W/2,y:H/2-SLOT_Y},userData:{colorKey:grid[target].color,charges:1}}};
+      if(!fireAtColumn(shooter,col,true))return false;
+      logProp(name,target);cancelProp();
+    }
+    renderPropUI();return true;
+  }
+  let propMarkup='',pickerMarkup='';
+  function renderPropUI() {
+    if(!state.props||window.__MF_HEADLESS)return;
+    const names={expand:'加一格',summon:'随手换',laser:'激光炮'};
+    for(const name of Object.keys(names)){
+      const el=document.getElementById('prop-'+name);if(!el)continue;
+      el.textContent=names[name]+' ×'+state.props[name];
+      el.disabled=!propStatus(name).ok || !!(state.propMode&&state.propMode!==name);
+      el.className=state.propMode===name?'selected':'';
+    }
+    const cancel=document.getElementById('prop-cancel');if(cancel)cancel.style.display=state.propMode?'inline-block':'none';
+    const confirm=document.getElementById('prop-confirm');if(confirm)confirm.style.display=state.propMode==='laser'&&state.propTarget!==null?'inline-block':'none';
+    const picker=document.getElementById('propPicker');
+    if(picker){
+      picker.style.display=state.propMode==='summon'?'block':'none';
+      const content=state.propMode==='summon'?'<p>选择任意地面法师 · 绑定整对登带</p>'+state.queue.map(w=>'<button data-wizard="'+w.id+'" '+(boardingStatus(w,true).ok?'':'disabled')+' style="border-color:'+hexCss(PALETTE[w.mesh.userData.colorKey])+';background:'+hexCss(PALETTE[w.mesh.userData.colorKey])+'">第 '+(w.lane+1)+' 列第 '+(state.queue.filter(x=>x.lane===w.lane).indexOf(w)+1)+' 位 · '+w.mesh.userData.charges+' 次'+(w.pair?' · 连线 '+w.pair.id:'')+'</button>').join(''):'';
+      if(pickerMarkup!==content){picker.innerHTML=content;pickerMarkup=content;}
+    }
+    const layer=document.getElementById('propLayer');if(!layer)return;
+    let markup='';
+    if(state.propMode==='laser'){
+      const cells=state.propTarget===null?laserTargets():componentFrom(state.propTarget);
+      markup=cells.map(k=>'<rect x="'+(BX+k%NX*CW)+'" y="'+(BY+Math.floor(k/NX)*CH)+'" width="'+CW+'" height="'+CH+'" fill="#fff3a5" fill-opacity=".55" stroke="white"/>').join('');
+    } else if(state.propMode==='summon') {
+      markup=state.queue.filter(w=>boardingStatus(w,true).ok).map(w=>'<circle cx="'+(w.mesh.position.x+W/2)+'" cy="'+(H/2-w.mesh.position.y)+'" r="40" fill="none" stroke="#fff3a5" stroke-width="3"/>').join('');
+    }
+    if(propMarkup!==markup){layer.innerHTML=markup;propMarkup=markup;}
+  }
+  function handleStall(stuck) {
+    if(!window.__MF_HEADLESS&&['expand','summon','laser'].some(name=>propStatus(name).ok)) {
+      if(!state.stalled){state.stalled=true;showHint('暂时受阻，可选择道具解困，或点击重新开始');}
+      return;
+    }
+    fail(stuck);
+  }
+  ['expand','summon','laser'].forEach(name=>{const el=document.getElementById('prop-'+name);if(el)el.onclick=function(ev){if(ev)ev.stopPropagation();useProp(name);};});
+  const confirmPropButton=document.getElementById('prop-confirm');if(confirmPropButton)confirmPropButton.onclick=function(ev){if(ev)ev.stopPropagation();if(state.propTarget!==null)useProp('laser',state.propTarget);};
+  const propPicker=document.getElementById('propPicker');if(propPicker)propPicker.onclick=function(ev){ev.stopPropagation();const button=ev.target.closest('[data-wizard]');if(button)useProp('summon',state.queue.find(w=>w.id===button.getAttribute('data-wizard')));};
+  const cancelPropButton=document.getElementById('prop-cancel');if(cancelPropButton)cancelPropButton.onclick=function(ev){if(ev)ev.stopPropagation();cancelProp();};
+
   // ---------- 上场与自动发射 ----------
   // 三列纵队各自按队列顺序上场，复活退回队首的巫师也遵循此规则。
   function isGroundHead(w) {
@@ -1303,11 +1401,12 @@
     }) === w;
   }
 
-  function boardingStatus(w) {
+  function boardingStatus(w, bypassHead = false) {
     if (state.over || !state.running || state.pendingBoarding || state.rearranging) return {ok:false, hint:"正在成对登带，请稍候"};
-    if (!isGroundHead(w)) return {ok:false, hint:"请先派遣这一列前面的法师"};
+    if (!w || w.state !== "ground" || w.slot !== null) return {ok:false, hint:"请选择地面法师"};
+    if (!bypassHead && !isGroundHead(w)) return {ok:false, hint:"请先派遣这一列前面的法师"};
     const partner = partnerOf(w);
-    if (partner && !isGroundHead(partner)) return {ok:false, hint:"连线 " + w.pair.id + " 的伙伴还没到队首，先派遣伙伴前面的法师"};
+    if (partner && !bypassHead && !isGroundHead(partner)) return {ok:false, hint:"连线 " + w.pair.id + " 的伙伴还没到队首，先派遣伙伴前面的法师"};
     const members = partner ? w.pair.members.slice() : [w];
     if (state.slots.filter(function (x) { return !x; }).length < members.length) return {ok:false, hint:partner ? "连线法师需要两个空位，两人会一起登带" : "传送带已满，先等法师完成施法"};
     return {ok:true, members:members};
@@ -1316,21 +1415,22 @@
   // Circular carrier indices are adjacent, including 4 -> 0. Pack from a cut
   // outside any existing pair; this preserves occupied order and pair adjacency.
   function planPairSlots(slots) {
+    const capacity = slots.length;
     if (slots.filter(function (w) { return !w; }).length < 2) return null;
-    for (let i = 0; i < 5; i++) if (!slots[i] && !slots[(i + 1) % 5]) return {slots:slots.slice(), targets:[i, (i + 1) % 5], moves:[]};
+    for (let i = 0; i < capacity; i++) if (!slots[i] && !slots[(i + 1) % capacity]) return {slots:slots.slice(), targets:[i, (i + 1) % capacity], moves:[]};
     let start = 0;
-    while (start < 5 && slots[start] && partnerOf(slots[start]) && partnerOf(slots[start]) === slots[(start + 4) % 5]) start++;
-    const next = Array(5).fill(null), moves = [];
+    while (start < capacity && slots[start] && partnerOf(slots[start]) && partnerOf(slots[start]) === slots[(start + capacity - 1) % capacity]) start++;
+    const next = Array(capacity).fill(null), moves = [];
     let count = 0;
-    for (let offset = 0; offset < 5; offset++) {
-      const old = (start + offset) % 5, w = slots[old];
+    for (let offset = 0; offset < capacity; offset++) {
+      const old = (start + offset) % capacity, w = slots[old];
       if (!w) continue;
-      const target = (start + count) % 5;
+      const target = (start + count) % capacity;
       next[target] = w;
       if (target !== old) moves.push({w:w, from:start + offset, to:start + count});
       count++;
     }
-    return {slots:next, targets:[(start + count) % 5, (start + count + 1) % 5], moves:moves};
+    return {slots:next, targets:[(start + count) % capacity, (start + count + 1) % capacity], moves:moves};
   }
 
   function finishPairBoarding() {
@@ -1353,7 +1453,7 @@
       const p = Math.min(1, pending.t / .45), ease = p * p * (3 - 2 * p);
       pending.moves.forEach(function (move) {
         const u = move.from + (move.to - move.from) * ease;
-        move.w.mesh.position.x = wx(beltPosition(u));
+        move.w.mesh.position.x = wx(beltPosition(u, beltOffset, state.slots.length));
       });
       if (p >= 1) finishPairBoarding();
     } else if (pending.members.every(function (w) { return !w.moving; })) {
@@ -1361,8 +1461,8 @@
     }
   }
 
-  function sendToSlot(w) {
-    const status = boardingStatus(w);
+  function sendToSlot(w, bypassHead = false) {
+    const status = boardingStatus(w, bypassHead);
     if (!status.ok) { showHint(status.hint); return false; }
     if (status.members.length === 2) {
       if (wizards.some(function (x) { return x.slot !== null && x.moving; })) { showHint("请等待带上的法师落稳，再让连线法师登带"); return false; }
@@ -1376,8 +1476,8 @@
       return true;
     }
     let idx = -1, leftmost = Infinity;
-    for (let i = 0; i < 5; i++) if (!state.slots[i]) {
-      const x = beltPosition(i), priority = x >= 24 && x <= W - 24 ? x : x + BELT_LENGTH;
+    for (let i = 0; i < state.slots.length; i++) if (!state.slots[i]) {
+      const x = beltPosition(i, beltOffset, state.slots.length), priority = x >= 24 && x <= W - 24 ? x : x + BELT_LENGTH;
       if (priority < leftmost) { leftmost = priority; idx = i; }
     }
     if (idx < 0) return false;
@@ -1427,7 +1527,7 @@
       if (w.cooldown > 0) w.cooldown -= dt;
     }
     if (!state.running || state.over || state.rearranging || state.pendingBoarding) return;
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < state.slots.length; i++) {
       const w = state.slots[i];
       if (!w) continue;
       if (!w.warned && !w.moving && legalColumnsForColor(w.mesh.userData.colorKey).length === 0) {
@@ -1523,7 +1623,7 @@
   }
 
   // ---------- 发射 ----------
-  function fireAtColumn(w, col) {
+  function fireAtColumn(w, col, freeShot = false) {
     if (state.rearranging || state.pendingBoarding || col < 0 || col >= NX || !w || w.state !== "slot" || w.moving || w.mesh.userData.charges <= 0 || col !== columnUnderWizard(w)) return false;
     const target=attackTarget(col);
     if(!target||!target.available||target.color!==w.mesh.userData.colorKey)return false;
@@ -1592,7 +1692,7 @@
       });
     });
 
-    consumeShot(w,travel+order.length*step*.9+.25);
+    if(!freeShot)consumeShot(w,travel+order.length*step*.9+.25);
 
     return true;
   }
@@ -1607,6 +1707,7 @@
 
   function win() {
     if (state.over) return;
+    state.propMode=null; state.propTarget=null; renderPropUI();
     state.over = true;
     state.running = false;
     sfx.win();
@@ -1639,9 +1740,9 @@
       html += '<div class="meta"><div class="bar"><div class="fill" style="width:' + (done / META_TOTAL * 100).toFixed(1) + '%"></div>' +
         '<span>' + done + '/' + META_TOTAL + '</span></div><div class="chest">?</div></div>';
     }
-    html += '<div class="playbtn" id="nextBtn">Play <b>Level ' + (next + 1) + '</b></div>';
+    html += isCampaign && next>=LEVELS.length ? '<div class="welldone">20 关小吃之旅完成！</div><div class="playbtn" id="nextBtn">返回第一关</div>' : '<div class="playbtn" id="nextBtn">下一关 <b>' + (next + 1) + '</b></div>';
     showOverlay(html);
-    document.getElementById("nextBtn").onclick = function () { goNextLevel(next); };
+    document.getElementById("nextBtn").onclick = function () { goNextLevel(isCampaign && next>=LEVELS.length ? 0 : next); };
   }
 
   // 关间过场：淡黑 → Magic Fever 标题 → 新关卡
@@ -1672,7 +1773,7 @@
 
   function showContinue(stuck) {
     let mini = "";
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < state.slots.length; i++) {
       const w = state.slots[i];
       if (!w) { mini += '<div class="mw empty"></div>'; continue; }
       const c = PALETTE[w.mesh.userData.colorKey];
@@ -1681,7 +1782,7 @@
     }
     showOverlay(
       '<div class="cont"><div class="tab">Continue?</div><div class="inner">' +
-      '<div class="mshelf">' + mini + '<div class="mtag">' + shelfCount() + '/5</div></div>' +
+      '<div class="mshelf">' + mini + '<div class="mtag">' + shelfCount() + '/' + state.slots.length + '</div></div>' +
       '<div class="say">' + (stuck ? 'No wizard can reach a block!' : 'Top 3 wizards step off the path!') + '</div>' +
       '<div class="playon" id="reviveBtn">' + (stuck ? 'Retry' : 'Play On<div class="free">FREE</div>') + '</div>' +
       '</div></div>' +
@@ -1695,7 +1796,7 @@
   function revive() {
     hideOverlay();
     const back = [];
-    for (let i = 0; i < 5 && back.length < 3; i++) {
+    for (let i = 0; i < state.slots.length && back.length < 3; i++) {
       const w = state.slots[i];
       if (!w) continue;
       const group = partnerOf(w) ? w.pair.members : [w];
@@ -1746,6 +1847,11 @@
     if (!state.running || state.over) return;
     const a = audio(); if (a && a.state === "suspended") a.resume();
     const p = pointerToDesign(ev);
+    if(state.propMode==='laser') {
+      const x=Math.floor((p.x-BX)/CW),y=Math.floor((p.y-BY)/CH);
+      if(x>=0&&x<NX&&y>=0&&y<NY)useProp('laser',y*NX+x);
+      return;
+    }
 
     // 点地面上等待的巫师 → 送上小径，之后它会自动发射
     let best = null, bestD = 1e9;
@@ -1758,7 +1864,7 @@
       if (d < bestD) { bestD = d; best = w; }
     }
     if (best && bestD < WIZ_R * WS_GROUND + 14) {
-      sendToSlot(best);
+      if(state.propMode==='summon')useProp('summon',best); else sendToSlot(best);
       return;
     }
   });
@@ -1768,6 +1874,7 @@
   let acc = 0;
 
   function step(dt, t) {
+    if (state.propMode) return;
     simT = t;
     boardUniforms.uTime.value = t;
 
@@ -1884,11 +1991,13 @@
       if (acc > 0.25) {
         acc = 0;
         if (state.pendingBoarding || state.rearranging || t < resolveUntil || wizards.some(function (w) { return w.moving; })) { /* wait for arrivals and visible elimination */ }
-        else if (shelfCount() >= 5 && !anyLegalMove()) fail();
+        else if (shelfCount() >= state.slots.length && !anyLegalMove()) handleStall(false);
         // 包括仅剩一个空位而地面队首必须成对登带的死局；有带上成员时允许复活。
-        else if (aliveCount > 0 && !anyLegalMove() && !state.queue.some(function (w) { return boardingStatus(w).ok; })) fail(shelfCount() === 0);
+        else if (aliveCount > 0 && !anyLegalMove() && !state.queue.some(function (w) { return boardingStatus(w).ok; })) handleStall(shelfCount() === 0);
       }
     }
+
+    renderPropUI();
 
     // 抖动
     if (shakeT > 0) {
@@ -1914,7 +2023,7 @@
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.05);
-    gameTime += dt;
+    if (!state.propMode) gameTime += dt;
     step(dt, gameTime);
     renderer.render(scene, camera);
   }
@@ -1997,7 +2106,8 @@
     isGroundHead: isGroundHead, boardingStatus: boardingStatus,
     beltPosition: beltPosition, columnUnderWizard: columnUnderWizard,
     step: step, fire: fireAtColumn, send: sendToSlot, wizards: wizards,
-    win: win, fail: fail, revive: revive, FX: FX
+    win: win, fail: fail, revive: revive, FX: FX,
+    propStatus:propStatus,useProp:useProp,cancelProp:cancelProp,levels:LEVELS
   };
 
   // 调试：?tap=1 用合成指针事件验证点击选中链路

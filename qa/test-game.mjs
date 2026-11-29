@@ -26,11 +26,20 @@ test('locked cells block four-direction components and fuse paths until unlocked
 
 test('belt positions are evenly spaced, periodic, and wrap for negative offsets',()=>{const a=beltApi();const base=Array.from({length:5},(_,i)=>a.beltPosition(i,0));base.forEach((x,i)=>assert.ok(Math.abs(x-(-48+i*108.8))<1e-9));for(let i=0;i<5;i++){assert.ok(Math.abs(a.beltPosition(i,544)-base[i])<1e-9);assert.ok(Math.abs(a.beltPosition(i,-544)-base[i])<1e-9);}assert.equal(a.beltPosition(0,-1),495);});
 
+test('six-slot belt positions preserve equal spacing and periodic wrap',()=>{
+  const a=beltApi();
+  const positions=Array.from({length:6},(_,i)=>a.beltPosition(i,0,6));
+  for(let i=0;i<6;i++){
+    assert.ok(Math.abs(positions[i]-(-48+i*544/6))<1e-9);
+    assert.ok(Math.abs(a.beltPosition(i,544,6)-positions[i])<1e-9);
+  }
+});
+
 test('columnUnderWizard uses the wizard current position and strict board bounds',()=>{const a=beltApi(),w=x=>({mesh:{position:{x:x-224}}});assert.equal(a.columnUnderWizard(w(27.99)),-1);assert.equal(a.columnUnderWizard(w(28)),0);assert.equal(a.columnUnderWizard(w(55.99)),0);assert.equal(a.columnUnderWizard(w(56)),1);assert.equal(a.columnUnderWizard(w(419.99)),13);assert.equal(a.columnUnderWizard(w(420)),-1);});
 
 test('fuse order covers exactly one connected component',()=>{const g=makeGrid();[[1,1],[2,1],[3,1],[2,2],[2,3]].forEach(([x,y])=>put(g,5,x,y,'o'));put(g,5,0,0,'o');assert.deepEqual(new Set(mechanics(g).fuseOrderFrom(7)),new Set([6,7,8,12,17]));});
 
-test('five-slot deadlock waits for arrivals and pending shots',()=>{const step=fnSource('step');assert.match(step,/shelfCount\(\)\s*>=\s*5\s*&&\s*!anyLegalMove\(\)/);assert.match(step,/t\s*<\s*resolveUntil/);assert.match(step,/wizards\.some\([^]*w\.moving/);});
+test('five-slot deadlock waits for arrivals and pending shots',()=>{const step=fnSource('step');assert.match(step,/shelfCount\(\)\s*>=\s*state\.slots\.length\s*&&\s*!anyLegalMove\(\)/);assert.match(step,/t\s*<\s*resolveUntil/);assert.match(step,/wizards\.some\([^]*w\.moving/);});
 
 test('autoFire only attacks the currently aligned exposed same-color column',()=>{const s=fnSource('autoFire');assert.match(s,/columnUnderWizard\(w\)/);assert.match(s,/attackTarget\(col\)/);assert.match(s,/target\.color\s*!==\s*w\.mesh\.userData\.colorKey/);assert.doesNotMatch(s,/legalColumnsForColor|bestColumn/);});
 
@@ -48,11 +57,11 @@ function groundQueueApi(groundLayout = true) {
   const code = ['partnerOf','configureLinks','isGroundHead','boardingStatus','planPairSlots',
     'finishPairBoarding','updatePairBoarding','sendToSlot','leaveWizard','releaseReadyPairs','revive'].map(fnSource).join('\n');
   const api = new Function(
-    'state', 'linkedPairs', 'wizards', 'FX', 'W', 'BELT_LENGTH', 'beltPosition', 'wx', 'placeInSlot',
+    'state', 'linkedPairs', 'wizards', 'FX', 'W', 'BELT_LENGTH', 'beltOffset', 'beltPosition', 'wx', 'placeInSlot',
     'relayoutGround', 'updateCounter', 'showHint', 'hideOverlay', 'simT',
     `${code}; return {configureLinks,boardingStatus,planPairSlots,sendToSlot,updatePairBoarding,releaseReadyPairs,revive};`
   )(
-    state, linkedPairs, queue, {ground: groundLayout}, 448, 544, i => 40 + i * 80, x=>x,
+    state, linkedPairs, queue, {ground: groundLayout}, 448, 544, 0, i => 40 + i * 80, x=>x,
     (w, idx) => { w.state = 'slot'; w.slot = idx; w.moving = true; },
     () => {}, () => {}, s=>notices.push(s), () => {}, 2
   );
@@ -91,7 +100,15 @@ test('classic ground layout retains free wizard selection', () => {
   assert.equal(sendToSlot(wizards[5]), true);
 });
 
-test('send capacity remains five carriers and rejects a sixth wizard',()=>{const s=fnSource('sendToSlot');assert.match(s,/for\s*\(let i\s*=\s*0;\s*i\s*<\s*5;\s*i\+\+\)/);assert.match(s,/if\s*\(idx\s*<\s*0\)[^]*return false/);assert.match(s,/state\.slots\[idx\]\s*=\s*w/);});
+test('send capacity remains five by default and supports exactly six after expansion',()=>{
+  for(const capacity of [5,6]){
+    const {state,wizards,sendToSlot}=groundQueueApi(false);
+    if(capacity===6)state.slots.push(null);
+    for(const wizard of wizards.slice(0,capacity))assert.equal(sendToSlot(wizard),true);
+    assert.equal(state.slots.filter(Boolean).length,capacity);
+    assert.equal(sendToSlot(wizards[capacity]),false);
+  }
+});
 
 test('revive returns first three occupied slots without losing charges',()=>{const a=groundQueueApi(),{state,wizards,revive}=a;state.queue=[wizards[5]];state.slots=[wizards[0],null,wizards[2],wizards[3],wizards[4]];[0,2,3,4].forEach(i=>{wizards[i].state='slot';wizards[i].slot=i;wizards[i].mesh.userData.charges=i%2+1;});state.over=true;state.running=false;revive();assert.deepEqual(state.slots.map(x=>x?.id??null),[null,null,null,null,4]);assert.deepEqual(state.queue.map(x=>x.id),[0,2,3,5]);assert.deepEqual(state.queue.slice(0,3).map(x=>x.mesh.userData.charges),[1,1,2]);assert.ok(state.queue.slice(0,3).every(x=>x.state==='ground'&&x.slot===null&&!x.warned));assert.equal(state.over,false);assert.equal(state.running,true);});
 
@@ -204,6 +221,29 @@ test('repacking preserves every existing pair that spans carrier four to zero',(
     assert.deepEqual(new Set(plan.slots.filter(Boolean)),new Set(slots.filter(Boolean)));
     assert.equal((plan.slots.indexOf(wizards[0])+1)%5,plan.slots.indexOf(wizards[5]));
     assert.equal((plan.targets[0]+1)%5,plan.targets[1]);
+  }
+});
+
+test('six-carrier repacking preserves gaps, members and seam-bound pairs',()=>{
+  const {wizards,configureLinks,planPairSlots}=groundQueueApi();
+  for(let mask=0;mask<64;mask++){
+    const occupied=Array.from({length:6},(_,i)=>i).filter(i=>mask&(1<<i));
+    if(occupied.length>4)continue;
+    const slots=Array(6).fill(null);occupied.forEach((slot,i)=>slots[slot]=wizards[i]);
+    const plan=planPairSlots(slots);
+    assert.equal(plan.slots.length,6);
+    assert.equal((plan.targets[0]+1)%6,plan.targets[1]);
+    assert.ok(plan.targets.every(i=>plan.slots[i]===null));
+    assert.deepEqual(new Set(plan.slots.filter(Boolean)),new Set(slots.filter(Boolean)));
+    assert.deepEqual(plan.slots.filter(Boolean),slots.filter(Boolean));
+  }
+  configureLinks([{id:'A',members:[[0,0],[2,1]]}]);
+  for(const extra of [null,1,2,3,4]){
+    const slots=[wizards[5],null,null,null,null,wizards[0]];
+    if(extra!==null)slots[extra]=wizards[1];
+    const plan=planPairSlots(slots);
+    assert.equal((plan.slots.indexOf(wizards[0])+1)%6,plan.slots.indexOf(wizards[5]));
+    assert.equal((plan.targets[0]+1)%6,plan.targets[1]);
   }
 });
 

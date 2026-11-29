@@ -14,6 +14,18 @@ assert.equal(core.validateLevel(one).map.length,36);
 assert.ok(one.map.every(row=>row.length===36&&/^[.RBGYP]+$/.test(row)));
 console.log('✓ seeded 36×36 candidate is deterministic and validates');
 
+const template=Object.freeze(Array.from(one.map));
+const templateBefore=JSON.stringify(template);
+const templated=core.generateCandidate({...options,map:template},0);
+assert.deepEqual(Array.from(templated.map),Array.from(template));
+assert.equal(JSON.stringify(template),templateBefore,'template input must remain unchanged');
+for(const map of [
+  null,[],template.slice(1),[...template.slice(0,35),'.'.repeat(37)],
+  ['X'+template[0].slice(1),...template.slice(1)],
+  Array(36).fill('.'.repeat(36)),[null,...template.slice(1)]
+])assert.throws(()=>core.generateCandidate({...options,map},0),/图案模板/);
+console.log('✓ template map is preserved without mutating input and rejects empty, malformed, invalid-colour and out-of-bounds maps');
+
 for(const difficulty of ['easy','normal','hard'])for(const rhythm of ['rising','falling','alternating','steady']){
   const level=core.generateCandidate({seed:'qa-'+difficulty+'-'+rhythm,difficulty,rhythm,pairs:1},0);
   assert.equal(core.validateLevel(level).links.length,1);

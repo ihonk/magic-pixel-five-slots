@@ -94,7 +94,7 @@
     if(!Number.isInteger(lockCount)||lockCount<0||lockCount>4||!Number.isInteger(lockHits)||lockHits<1||lockHits>3||!(lockColor==='random'||COLORS.includes(lockColor)))throw Error('锁区参数不合法');
     if(!Number.isInteger(requested)||requested<0||requested>4)throw Error('绑定数量需要在 0–4 之间');
     const target=profile(difficulty,rhythm),rng=random(seed+':'+attempt),palette=shuffle(COLORS,rng).slice(0,difficulty==='easy'?3:difficulty==='normal'?4:5);
-    const map=Array.from({length:36},()=>Array(36).fill('.'));
+    let map=Array.from({length:36},()=>Array(36).fill('.'));
     for(let stage=0;stage<6;stage++) {
       const p=target[stage],bottom=35-stage*6,layers=p>.65?[[bottom-4,bottom-4],[bottom-2,bottom-2],[bottom,bottom]]:p>.36?[[bottom-4,bottom-4],[bottom-1,bottom]]:[[bottom-2,bottom]];
       for(const [top,low] of layers) {
@@ -103,6 +103,10 @@
         const colors=shuffle(palette,rng);
         for(let i=0;i<segments;i++)for(let y=top;y<=low;y++)for(let x=cuts[i];x<cuts[i+1];x++)map[y][x]=colors[i];
       }
+    }
+    if(options.map!==undefined){
+      if(!Array.isArray(options.map)||options.map.length!==36||options.map.some(row=>typeof row!=='string'||row.length!==36||/[^.RBGYP]/.test(row))||!options.map.some(row=>/[RBGYP]/.test(row)))throw Error('图案模板必须是非空的 36×36 五色地图');
+      map=options.map.map(row=>row.split(''));
     }
     const locks=[],used=new Set();
     for(let n=0;n<lockCount;n++){
@@ -202,7 +206,7 @@
       depth+=Math.min(1,(near.size-1)/2);columns++;break;
     }
     const localDepth=depth/Math.max(1,columns);
-    return Math.round(100*(.30*blocked+.15*occupied.length/5+.10*(1-colors.size/Math.max(1,allColors.size))+.10*waiting/Math.max(1,occupied.length)+.35*localDepth));
+    return Math.round(100*(.30*blocked+.15*occupied.length/game.state.slots.length+.10*(1-colors.size/Math.max(1,allColors.size))+.10*waiting/Math.max(1,occupied.length)+.35*localDepth));
   }
   function profileFromSamples(samples) {
     const bins=Array.from({length:6},()=>[]);for(const s of samples)bins[Math.min(5,Math.floor(s.progress*6))].push(s.pressure);

@@ -9,7 +9,7 @@ const map=JSON.parse(fs.readFileSync(path.join(directory,'map.json')));
 for(const id of ['steady','rising','alternating']){
   const level=JSON.parse(fs.readFileSync(path.join(directory,id+'.json')));
   const html=fs.readFileSync(path.join(directory,'play-'+id+'.html'),'utf8');
-  assert.equal(html.replace(/<script>window\.__MF_CUSTOM_LEVEL=.*?;<\/script>/,''),fs.readFileSync(path.join(root,'magic_fever_standalone.html'),'utf8'),'offline runtime must match current standalone');
+  assert.equal(html.replace('<base href="../../">','').replace(/<script>window\.__MF_CUSTOM_LEVEL=.*?;<\/script>/,''),fs.readFileSync(path.join(root,'magic_fever_standalone.html'),'utf8'),'offline runtime must match current standalone');
   const boot=JSON.parse(html.match(/window\.__MF_CUSTOM_LEVEL=(.*?);<\/script>/)[1]);
   assert.deepEqual(JSON.parse(JSON.stringify(core.validateLevel(boot))),JSON.parse(JSON.stringify(core.validateLevel(level))));
   assert.deepEqual(boot.map,map);

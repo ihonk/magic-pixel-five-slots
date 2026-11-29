@@ -53,7 +53,7 @@
     box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 2px 4px rgba(0,0,0,.25);
   }
   .scroll {
-    position: absolute; left: 50%; top: 686px;
+    position: absolute; left: 50%; top: 110px;
     transform: translateX(-50%);
     width: 116px; height: 30px;
     display: flex; align-items: center; justify-content: center;
@@ -287,6 +287,11 @@
     55% { transform: rotate(-4deg) scale(1); opacity: 1; }
     100% { transform: rotate(-4deg) scale(1.04); opacity: 1; }
   }
+  #propBar{position:absolute;left:20px;right:20px;top:690px;display:flex;gap:7px;justify-content:center;pointer-events:auto}
+  #propBar button{min-height:44px;padding:6px 10px;border:2px solid #f6d98f;border-radius:12px;background:#593b38;color:#fff9db;font:bold 15px system-ui;cursor:pointer}
+  #propBar button:disabled{opacity:.4}#propBar button.selected{background:#a54e45;outline:3px solid #fff9cf}
+  #propPicker{position:absolute;left:30px;right:30px;top:165px;max-height:470px;overflow:auto;background:#fff6e9f5;border:3px solid #835348;border-radius:18px;padding:14px;z-index:30;display:none;touch-action:pan-y}#propPicker p{color:#593b38;margin:0 0 10px}#propPicker button{min-height:48px;border:3px solid;border-radius:10px;margin:4px;padding:8px;color:white;font:bold 16px system-ui;text-shadow:0 1px 3px #251009}#propPicker button:disabled{opacity:.3}
+  #propLayer{position:absolute;inset:0;pointer-events:none;width:448px;height:960px}
 </style>
 </head>
 <body>
@@ -297,19 +302,22 @@
     <svg id="pairLinks" viewBox="0 0 448 960" aria-label="法师绑定连线"></svg>
     <div id="hud">
       <div class="level-tag" id="levelTag">Level 1</div>
-      <div class="workshop-entry"><a href="./generator.html">关卡工坊</a><a href="?level=4">锁区试炼</a><label>导入关卡<input type="file" id="importLevel" accept=".json,application/json" hidden></label></div>
+      <div class="workshop-entry"><a href="./snacks/">20 关小吃之旅</a><a href="./generator.html">关卡工坊</a><a href="?level=4">锁区试炼</a><label>导入关卡<input type="file" id="importLevel" accept=".json,application/json" hidden></label></div>
       <button class="gear" id="restartBtn" type="button" aria-label="重新开始本关" style="pointer-events:auto;cursor:pointer;padding:0">↻</button>
       <div class="scroll"><span id="countTxt">0/5</span></div>
       <div id="hint">点法师登上传送带 → 对准同色后自动施法</div>
       <div id="err"></div>
     </div>
+    <svg id="propLayer" viewBox="0 0 448 960" aria-hidden="true"></svg>
+    <div id="propBar" role="group" aria-label="每关各可用一次的道具"><button id="prop-expand">加一格 ×1</button><button id="prop-summon">随手换 ×1</button><button id="prop-laser">激光炮 ×1</button><button id="prop-confirm" style="display:none">确认</button><button id="prop-cancel" style="display:none">取消</button></div>
+    <div id="propPicker" role="dialog" aria-label="选择自由召唤的法师"></div>
     <div id="overlay"></div>
     <div id="intro"><div class="title"><span>Magic</span><span>Fever</span></div></div>
   </div>
 </div>
 
 <script src="./vendor/three.r147.min.js"></script>
-<script src="./level-core.js?v=charges-5"></script>
-<script src="./game.js?v=charges-5"></script>
+<script src="./level-core.js?v=snacks-1"></script>
+<script src="./game.js?v=snacks-1"></script>
 </body>
 </html>

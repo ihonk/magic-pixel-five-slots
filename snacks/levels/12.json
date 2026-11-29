@@ -1,0 +1,1524 @@
+{
+  "version": 1,
+  "name": "冰淇淋",
+  "map": [
+    "....................................",
+    "....................................",
+    "..................R.................",
+    ".............P..YRRRY..B............",
+    "..........YYBYYYYPPPRPPPPPP.........",
+    ".........PPPRPPRYRRRYRBBRBBB........",
+    "........RPPPRPPPYRRRYBBBRBBBR.......",
+    ".......PRPPPRPPPYRRRYBBBRBBBRB......",
+    ".......YBYYYYYYYRPPPPPPPGPPPBP......",
+    ".......PRPPPRPPPRBBBRBBBRBBBRB......",
+    "......PPRPPPRPPPRBBBRBBBRBBBRBB.....",
+    ".......PRPPPRPPPRBBBRBBBRBBBRB......",
+    "......YYYYYYRYYYPPPPGPPPBPPPYPY.....",
+    "......PPRPPPRPPPRBBBRBBBRBBBRBP.....",
+    "......PPRPPPRPPPRPBBRBBBRBBBRPP.....",
+    ".....PPPRPPPRPPPRPPBRBBBRBBBRPPP....",
+    "......YYRYYYPYYYGYYYBPPPYPPYRYY.....",
+    "......PPRPPPRPPPRPPPRPPBRPPPRPP.....",
+    "......PPRPPPRPPPRPPPRPPPRPPPRPP.....",
+    ".......PRPPPRPPPRPPPRPPPRPPPRP......",
+    "........PYYYGYYYBYYYYYYYRYYYP.......",
+    "..........PPRPPPRPPPRPPPRPP.........",
+    "...........YRPPPRPPPRPPPRY..........",
+    "............RYYYRYPYRYYYR...........",
+    "............BPPPYPPPRPPPP...........",
+    ".............YYYRYYYRYYY............",
+    ".............YYYRYYYRYY.............",
+    "..............YYRYYYRYY.............",
+    "...............PRPPPPP..............",
+    "...............YRYYYRY..............",
+    "................RYYYR...............",
+    ".................YYY................",
+    ".................PPP................",
+    "..................Y.................",
+    "....................................",
+    "...................................."
+  ],
+  "lanes": [
+    [
+      {
+        "color": "B",
+        "charges": 5
+      },
+      {
+        "color": "Y",
+        "charges": 5
+      },
+      {
+        "color": "P",
+        "charges": 5
+      },
+      {
+        "color": "Y",
+        "charges": 5
+      },
+      {
+        "color": "P",
+        "charges": 5
+      },
+      {
+        "color": "R",
+        "charges": 5
+      },
+      {
+        "color": "P",
+        "charges": 4
+      },
+      {
+        "color": "B",
+        "charges": 4
+      },
+      {
+        "color": "Y",
+        "charges": 5
+      },
+      {
+        "color": "R",
+        "charges": 5
+      }
+    ],
+    [
+      {
+        "color": "Y",
+        "charges": 5
+      },
+      {
+        "color": "Y",
+        "charges": 5
+      },
+      {
+        "color": "R",
+        "charges": 5
+      },
+      {
+        "color": "P",
+        "charges": 5
+      },
+      {
+        "color": "Y",
+        "charges": 5
+      },
+      {
+        "color": "P",
+        "charges": 5
+      },
+      {
+        "color": "R",
+        "charges": 5
+      },
+      {
+        "color": "B",
+        "charges": 4
+      },
+      {
+        "color": "P",
+        "charges": 4
+      },
+      {
+        "color": "R",
+        "charges": 5
+      },
+      {
+        "color": "P",
+        "charges": 4
+      }
+    ],
+    [
+      {
+        "color": "P",
+        "charges": 5
+      },
+      {
+        "color": "R",
+        "charges": 5
+      },
+      {
+        "color": "Y",
+        "charges": 5
+      },
+      {
+        "color": "P",
+        "charges": 5
+      },
+      {
+        "color": "G",
+        "charges": 5
+      },
+      {
+        "color": "B",
+        "charges": 4
+      },
+      {
+        "color": "B",
+        "charges": 4
+      }
+    ]
+  ],
+  "links": [
+    {
+      "id": "A",
+      "members": [
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          9
+        ]
+      ]
+    }
+  ],
+  "locks": [
+    {
+      "id": "L1",
+      "x": 21,
+      "y": 4,
+      "width": 4,
+      "height": 3,
+      "color": "G",
+      "hits": 1
+    }
+  ],
+  "generation": {
+    "seed": "SNACKS-01-12",
+    "attempt": 15,
+    "difficulty": "hard",
+    "rhythm": "rising",
+    "target": [
+      0.52,
+      0.612,
+      0.704,
+      0.796,
+      0.888,
+      0.95
+    ],
+    "requestedPairs": 1,
+    "locks": 1,
+    "lockHits": 1,
+    "lockColor": "random",
+    "chapter": 3,
+    "campaignCoefficient": 0.5,
+    "template": "icecream"
+  },
+  "stats": {
+    "pixels": 517,
+    "components": 129,
+    "lockShots": 1,
+    "wizards": 28,
+    "meanPressure": 49
+  },
+  "verification": {
+    "status": "passed",
+    "engine": "production-game-60hz",
+    "seconds": 66.07,
+    "peakOccupancy": 5,
+    "actions": [
+      {
+        "time": 0.016667,
+        "id": "L2-0"
+      },
+      {
+        "time": 0.416667,
+        "id": "L0-0"
+      },
+      {
+        "time": 0.833333,
+        "id": "L1-0"
+      },
+      {
+        "time": 1.233333,
+        "id": "L0-1"
+      },
+      {
+        "time": 1.65,
+        "id": "L0-2"
+      },
+      {
+        "time": 3.7,
+        "id": "L2-1"
+      },
+      {
+        "time": 4.2,
+        "id": "L1-1"
+      },
+      {
+        "time": 6.433333,
+        "id": "L2-2"
+      },
+      {
+        "time": 6.883333,
+        "id": "L0-3"
+      },
+      {
+        "time": 10.683333,
+        "id": "L2-3"
+      },
+      {
+        "time": 11.433333,
+        "id": "L1-2"
+      },
+      {
+        "time": 16.65,
+        "id": "L2-4"
+      },
+      {
+        "time": 19.683333,
+        "id": "L1-3"
+      },
+      {
+        "time": 20.1,
+        "id": "L2-5"
+      },
+      {
+        "time": 21.983333,
+        "id": "L1-4"
+      },
+      {
+        "time": 22.4,
+        "id": "L0-4"
+      },
+      {
+        "time": 24.283333,
+        "id": "L1-5"
+      },
+      {
+        "time": 29.9,
+        "id": "L0-5"
+      },
+      {
+        "time": 35,
+        "id": "L1-6"
+      },
+      {
+        "time": 35.416667,
+        "id": "L0-6"
+      },
+      {
+        "time": 36.733333,
+        "id": "L0-7"
+      },
+      {
+        "time": 37.766667,
+        "id": "L0-8"
+      },
+      {
+        "time": 38.85,
+        "id": "L0-9"
+      },
+      {
+        "time": 42.883333,
+        "id": "L1-7"
+      },
+      {
+        "time": 43.3,
+        "id": "L1-8"
+      },
+      {
+        "time": 50.916667,
+        "id": "L1-9"
+      },
+      {
+        "time": 53,
+        "id": "L1-10"
+      }
+    ],
+    "samples": [
+      {
+        "progress": 0.013539651837524147,
+        "pressure": 37
+      },
+      {
+        "progress": 0.015473887814313358,
+        "pressure": 39
+      },
+      {
+        "progress": 0.015473887814313358,
+        "pressure": 42
+      },
+      {
+        "progress": 0.015473887814313358,
+        "pressure": 45
+      },
+      {
+        "progress": 0.027079303675048405,
+        "pressure": 45
+      },
+      {
+        "progress": 0.029013539651837505,
+        "pressure": 45
+      },
+      {
+        "progress": 0.0522243713733076,
+        "pressure": 45
+      },
+      {
+        "progress": 0.06576402321083175,
+        "pressure": 45
+      },
+      {
+        "progress": 0.08510638297872342,
+        "pressure": 43
+      },
+      {
+        "progress": 0.10444874274661509,
+        "pressure": 42
+      },
+      {
+        "progress": 0.11992263056092844,
+        "pressure": 40
+      },
+      {
+        "progress": 0.12959381044487428,
+        "pressure": 38
+      },
+      {
+        "progress": 0.14119922630560933,
+        "pressure": 37
+      },
+      {
+        "progress": 0.15860735009671179,
+        "pressure": 38
+      },
+      {
+        "progress": 0.16634429400386852,
+        "pressure": 40
+      },
+      {
+        "progress": 0.16827852998065762,
+        "pressure": 40
+      },
+      {
+        "progress": 0.18181818181818177,
+        "pressure": 41
+      },
+      {
+        "progress": 0.1876208897485493,
+        "pressure": 39
+      },
+      {
+        "progress": 0.1876208897485493,
+        "pressure": 39
+      },
+      {
+        "progress": 0.21083172147001938,
+        "pressure": 39
+      },
+      {
+        "progress": 0.2147001934235977,
+        "pressure": 39
+      },
+      {
+        "progress": 0.22823984526112184,
+        "pressure": 40
+      },
+      {
+        "progress": 0.2688588007736944,
+        "pressure": 40
+      },
+      {
+        "progress": 0.27852998065764023,
+        "pressure": 40
+      },
+      {
+        "progress": 0.27852998065764023,
+        "pressure": 40
+      },
+      {
+        "progress": 0.2920696324951644,
+        "pressure": 41
+      },
+      {
+        "progress": 0.2920696324951644,
+        "pressure": 41
+      },
+      {
+        "progress": 0.2940038684719536,
+        "pressure": 41
+      },
+      {
+        "progress": 0.2959381044487428,
+        "pressure": 41
+      },
+      {
+        "progress": 0.2998065764023211,
+        "pressure": 41
+      },
+      {
+        "progress": 0.2998065764023211,
+        "pressure": 41
+      },
+      {
+        "progress": 0.30947775628626695,
+        "pressure": 42
+      },
+      {
+        "progress": 0.3268858800773694,
+        "pressure": 42
+      },
+      {
+        "progress": 0.3558994197292069,
+        "pressure": 54
+      },
+      {
+        "progress": 0.36170212765957444,
+        "pressure": 42
+      },
+      {
+        "progress": 0.36170212765957444,
+        "pressure": 42
+      },
+      {
+        "progress": 0.36170212765957444,
+        "pressure": 42
+      },
+      {
+        "progress": 0.36943907156673117,
+        "pressure": 41
+      },
+      {
+        "progress": 0.3829787234042553,
+        "pressure": 42
+      },
+      {
+        "progress": 0.39458413926499036,
+        "pressure": 39
+      },
+      {
+        "progress": 0.41586073500967113,
+        "pressure": 54
+      },
+      {
+        "progress": 0.4274661508704062,
+        "pressure": 54
+      },
+      {
+        "progress": 0.4332688588007737,
+        "pressure": 54
+      },
+      {
+        "progress": 0.44874274661508706,
+        "pressure": 53
+      },
+      {
+        "progress": 0.45067698259187616,
+        "pressure": 53
+      },
+      {
+        "progress": 0.45067698259187616,
+        "pressure": 53
+      },
+      {
+        "progress": 0.4526112185686654,
+        "pressure": 53
+      },
+      {
+        "progress": 0.4526112185686654,
+        "pressure": 53
+      },
+      {
+        "progress": 0.4564796905222437,
+        "pressure": 55
+      },
+      {
+        "progress": 0.4564796905222437,
+        "pressure": 55
+      },
+      {
+        "progress": 0.4564796905222437,
+        "pressure": 55
+      },
+      {
+        "progress": 0.4564796905222437,
+        "pressure": 55
+      },
+      {
+        "progress": 0.4564796905222437,
+        "pressure": 55
+      },
+      {
+        "progress": 0.4564796905222437,
+        "pressure": 55
+      },
+      {
+        "progress": 0.47388781431334626,
+        "pressure": 55
+      },
+      {
+        "progress": 0.4893617021276596,
+        "pressure": 54
+      },
+      {
+        "progress": 0.5087040618955513,
+        "pressure": 56
+      },
+      {
+        "progress": 0.5261121856866537,
+        "pressure": 56
+      },
+      {
+        "progress": 0.5435203094777563,
+        "pressure": 56
+      },
+      {
+        "progress": 0.5705996131528046,
+        "pressure": 57
+      },
+      {
+        "progress": 0.5764023210831721,
+        "pressure": 55
+      },
+      {
+        "progress": 0.5822050290135397,
+        "pressure": 55
+      },
+      {
+        "progress": 0.5822050290135397,
+        "pressure": 55
+      },
+      {
+        "progress": 0.5880077369439072,
+        "pressure": 52
+      },
+      {
+        "progress": 0.5880077369439072,
+        "pressure": 52
+      },
+      {
+        "progress": 0.5899419729206963,
+        "pressure": 64
+      },
+      {
+        "progress": 0.5918762088974855,
+        "pressure": 66
+      },
+      {
+        "progress": 0.5918762088974855,
+        "pressure": 66
+      },
+      {
+        "progress": 0.6228239845261122,
+        "pressure": 51
+      },
+      {
+        "progress": 0.6460348162475822,
+        "pressure": 47
+      },
+      {
+        "progress": 0.6518375241779497,
+        "pressure": 52
+      },
+      {
+        "progress": 0.6615087040618955,
+        "pressure": 52
+      },
+      {
+        "progress": 0.6673114119922631,
+        "pressure": 52
+      },
+      {
+        "progress": 0.6769825918762089,
+        "pressure": 62
+      },
+      {
+        "progress": 0.7059961315280464,
+        "pressure": 49
+      },
+      {
+        "progress": 0.7253384912959381,
+        "pressure": 48
+      },
+      {
+        "progress": 0.7272727272727273,
+        "pressure": 47
+      },
+      {
+        "progress": 0.7350096711798839,
+        "pressure": 53
+      },
+      {
+        "progress": 0.7350096711798839,
+        "pressure": 53
+      },
+      {
+        "progress": 0.7369439071566731,
+        "pressure": 55
+      },
+      {
+        "progress": 0.7369439071566731,
+        "pressure": 55
+      },
+      {
+        "progress": 0.7504835589941973,
+        "pressure": 56
+      },
+      {
+        "progress": 0.7562862669245648,
+        "pressure": 56
+      },
+      {
+        "progress": 0.7620889748549323,
+        "pressure": 56
+      },
+      {
+        "progress": 0.781431334622824,
+        "pressure": 54
+      },
+      {
+        "progress": 0.7930367504835589,
+        "pressure": 49
+      },
+      {
+        "progress": 0.8104448742746615,
+        "pressure": 35
+      },
+      {
+        "progress": 0.8181818181818181,
+        "pressure": 36
+      },
+      {
+        "progress": 0.8259187620889749,
+        "pressure": 52
+      },
+      {
+        "progress": 0.8297872340425532,
+        "pressure": 55
+      },
+      {
+        "progress": 0.8355899419729207,
+        "pressure": 51
+      },
+      {
+        "progress": 0.851063829787234,
+        "pressure": 54
+      },
+      {
+        "progress": 0.851063829787234,
+        "pressure": 54
+      },
+      {
+        "progress": 0.851063829787234,
+        "pressure": 54
+      },
+      {
+        "progress": 0.851063829787234,
+        "pressure": 54
+      },
+      {
+        "progress": 0.851063829787234,
+        "pressure": 54
+      },
+      {
+        "progress": 0.8684719535783365,
+        "pressure": 55
+      },
+      {
+        "progress": 0.874274661508704,
+        "pressure": 43
+      },
+      {
+        "progress": 0.8878143133462282,
+        "pressure": 42
+      },
+      {
+        "progress": 0.8897485493230174,
+        "pressure": 44
+      },
+      {
+        "progress": 0.8897485493230174,
+        "pressure": 44
+      },
+      {
+        "progress": 0.8936170212765957,
+        "pressure": 42
+      },
+      {
+        "progress": 0.9090909090909091,
+        "pressure": 38
+      },
+      {
+        "progress": 0.9264990328820116,
+        "pressure": 34
+      },
+      {
+        "progress": 0.9284332688588007,
+        "pressure": 37
+      },
+      {
+        "progress": 0.9381044487427466,
+        "pressure": 30
+      },
+      {
+        "progress": 0.9381044487427466,
+        "pressure": 33
+      },
+      {
+        "progress": 0.9381044487427466,
+        "pressure": 33
+      },
+      {
+        "progress": 0.9400386847195358,
+        "pressure": 30
+      },
+      {
+        "progress": 0.9458413926499033,
+        "pressure": 29
+      },
+      {
+        "progress": 0.9613152804642167,
+        "pressure": 27
+      },
+      {
+        "progress": 0.9690522243713733,
+        "pressure": 23
+      },
+      {
+        "progress": 0.9748549323017408,
+        "pressure": 23
+      },
+      {
+        "progress": 0.9748549323017408,
+        "pressure": 23
+      },
+      {
+        "progress": 0.97678916827853,
+        "pressure": 25
+      },
+      {
+        "progress": 0.97678916827853,
+        "pressure": 25
+      },
+      {
+        "progress": 0.9806576402321083,
+        "pressure": 29
+      },
+      {
+        "progress": 0.9806576402321083,
+        "pressure": 29
+      },
+      {
+        "progress": 0.9806576402321083,
+        "pressure": 29
+      },
+      {
+        "progress": 0.9806576402321083,
+        "pressure": 29
+      },
+      {
+        "progress": 0.9825918762088974,
+        "pressure": 22
+      },
+      {
+        "progress": 0.9825918762088974,
+        "pressure": 22
+      },
+      {
+        "progress": 0.988394584139265,
+        "pressure": 9
+      },
+      {
+        "progress": 0.9903288201160542,
+        "pressure": 6
+      },
+      {
+        "progress": 0.9903288201160542,
+        "pressure": 6
+      },
+      {
+        "progress": 0.9980657640232108,
+        "pressure": 6
+      },
+      {
+        "progress": 0.9980657640232108,
+        "pressure": 6
+      },
+      {
+        "progress": 0.9980657640232108,
+        "pressure": 6
+      },
+      {
+        "progress": 0.9980657640232108,
+        "pressure": 6
+      },
+      {
+        "progress": 0.9980657640232108,
+        "pressure": 6
+      },
+      {
+        "progress": 0.9980657640232108,
+        "pressure": 6
+      }
+    ],
+    "measured": [
+      45,
+      41,
+      55,
+      56,
+      55,
+      42
+    ],
+    "cleared": [
+      {
+        "progress": 0.013539651837524147,
+        "pixels": 7,
+        "time": 0.4
+      },
+      {
+        "progress": 0.015473887814313358,
+        "pixels": 1,
+        "time": 0.9
+      },
+      {
+        "progress": 0.021276595744680882,
+        "pixels": 3,
+        "time": 2.117
+      },
+      {
+        "progress": 0.027079303675048405,
+        "pixels": 3,
+        "time": 2.483
+      },
+      {
+        "progress": 0.029013539651837505,
+        "pixels": 1,
+        "time": 2.9
+      },
+      {
+        "progress": 0.03675048355899424,
+        "pixels": 4,
+        "time": 3.133
+      },
+      {
+        "progress": 0.0522243713733076,
+        "pixels": 8,
+        "time": 3.283
+      },
+      {
+        "progress": 0.061895551257253434,
+        "pixels": 5,
+        "time": 3.567
+      },
+      {
+        "progress": 0.06382978723404253,
+        "pixels": 1,
+        "time": 3.7
+      },
+      {
+        "progress": 0.06576402321083175,
+        "pixels": 1,
+        "time": 3.8
+      },
+      {
+        "progress": 0.0831721470019342,
+        "pixels": 9,
+        "time": 4.017
+      },
+      {
+        "progress": 0.08510638297872342,
+        "pixels": 1,
+        "time": 4.2
+      },
+      {
+        "progress": 0.09864603481624756,
+        "pixels": 7,
+        "time": 4.55
+      },
+      {
+        "progress": 0.10444874274661509,
+        "pixels": 3,
+        "time": 4.567
+      },
+      {
+        "progress": 0.11411992263056092,
+        "pixels": 5,
+        "time": 5.067
+      },
+      {
+        "progress": 0.11992263056092844,
+        "pixels": 3,
+        "time": 5.5
+      },
+      {
+        "progress": 0.12959381044487428,
+        "pixels": 5,
+        "time": 5.717
+      },
+      {
+        "progress": 0.1353965183752418,
+        "pixels": 3,
+        "time": 6.083
+      },
+      {
+        "progress": 0.13926499032882012,
+        "pixels": 2,
+        "time": 6.433
+      },
+      {
+        "progress": 0.14119922630560933,
+        "pixels": 1,
+        "time": 6.5
+      },
+      {
+        "progress": 0.15860735009671179,
+        "pixels": 9,
+        "time": 6.883
+      },
+      {
+        "progress": 0.1644100580270793,
+        "pixels": 3,
+        "time": 7.233
+      },
+      {
+        "progress": 0.16634429400386852,
+        "pixels": 1,
+        "time": 7.45
+      },
+      {
+        "progress": 0.16827852998065762,
+        "pixels": 1,
+        "time": 7.8
+      },
+      {
+        "progress": 0.18181818181818177,
+        "pixels": 7,
+        "time": 8.383
+      },
+      {
+        "progress": 0.1876208897485493,
+        "pixels": 3,
+        "time": 8.95
+      },
+      {
+        "progress": 0.19922630560928434,
+        "pixels": 6,
+        "time": 9.533
+      },
+      {
+        "progress": 0.21083172147001938,
+        "pixels": 6,
+        "time": 9.6
+      },
+      {
+        "progress": 0.2147001934235977,
+        "pixels": 2,
+        "time": 10.117
+      },
+      {
+        "progress": 0.22823984526112184,
+        "pixels": 7,
+        "time": 10.683
+      },
+      {
+        "progress": 0.24951644100580272,
+        "pixels": 11,
+        "time": 11.033
+      },
+      {
+        "progress": 0.2514506769825918,
+        "pixels": 1,
+        "time": 11.05
+      },
+      {
+        "progress": 0.2688588007736944,
+        "pixels": 9,
+        "time": 11.433
+      },
+      {
+        "progress": 0.27852998065764023,
+        "pixels": 5,
+        "time": 11.617
+      },
+      {
+        "progress": 0.2920696324951644,
+        "pixels": 7,
+        "time": 12.767
+      },
+      {
+        "progress": 0.2940038684719536,
+        "pixels": 1,
+        "time": 13.7
+      },
+      {
+        "progress": 0.2959381044487428,
+        "pixels": 1,
+        "time": 14.133
+      },
+      {
+        "progress": 0.2998065764023211,
+        "pixels": 2,
+        "time": 14.517
+      },
+      {
+        "progress": 0.30754352030947774,
+        "pixels": 4,
+        "time": 15.65
+      },
+      {
+        "progress": 0.30947775628626695,
+        "pixels": 1,
+        "time": 15.8
+      },
+      {
+        "progress": 0.3268858800773694,
+        "pixels": 9,
+        "time": 16.083
+      },
+      {
+        "progress": 0.33849129593810445,
+        "pixels": 6,
+        "time": 16.65
+      },
+      {
+        "progress": 0.3558994197292069,
+        "pixels": 9,
+        "time": 16.867
+      },
+      {
+        "progress": 0.36170212765957444,
+        "pixels": 3,
+        "time": 17.45
+      },
+      {
+        "progress": 0.36750483558994196,
+        "pixels": 3,
+        "time": 18.6
+      },
+      {
+        "progress": 0.36943907156673117,
+        "pixels": 1,
+        "time": 18.817
+      },
+      {
+        "progress": 0.3829787234042553,
+        "pixels": 7,
+        "time": 19.183
+      },
+      {
+        "progress": 0.38878143133462284,
+        "pixels": 3,
+        "time": 19.683
+      },
+      {
+        "progress": 0.39458413926499036,
+        "pixels": 3,
+        "time": 19.75
+      },
+      {
+        "progress": 0.39651837524177946,
+        "pixels": 1,
+        "time": 20.033
+      },
+      {
+        "progress": 0.41586073500967113,
+        "pixels": 10,
+        "time": 20.417
+      },
+      {
+        "progress": 0.4274661508704062,
+        "pixels": 6,
+        "time": 20.967
+      },
+      {
+        "progress": 0.4332688588007737,
+        "pixels": 3,
+        "time": 21.45
+      },
+      {
+        "progress": 0.4352030947775629,
+        "pixels": 1,
+        "time": 21.767
+      },
+      {
+        "progress": 0.44874274661508706,
+        "pixels": 7,
+        "time": 21.983
+      },
+      {
+        "progress": 0.45067698259187616,
+        "pixels": 1,
+        "time": 22.15
+      },
+      {
+        "progress": 0.4526112185686654,
+        "pixels": 1,
+        "time": 23.133
+      },
+      {
+        "progress": 0.4545454545454546,
+        "pixels": 1,
+        "time": 24.067
+      },
+      {
+        "progress": 0.4564796905222437,
+        "pixels": 1,
+        "time": 24.283
+      },
+      {
+        "progress": 0.47388781431334626,
+        "pixels": 9,
+        "time": 27.45
+      },
+      {
+        "progress": 0.4874274661508704,
+        "pixels": 7,
+        "time": 27.817
+      },
+      {
+        "progress": 0.4893617021276596,
+        "pixels": 1,
+        "time": 27.883
+      },
+      {
+        "progress": 0.4912959381044487,
+        "pixels": 1,
+        "time": 28.033
+      },
+      {
+        "progress": 0.5087040618955513,
+        "pixels": 9,
+        "time": 28.267
+      },
+      {
+        "progress": 0.5261121856866537,
+        "pixels": 9,
+        "time": 28.8
+      },
+      {
+        "progress": 0.5435203094777563,
+        "pixels": 9,
+        "time": 29.333
+      },
+      {
+        "progress": 0.5454545454545454,
+        "pixels": 1,
+        "time": 29.683
+      },
+      {
+        "progress": 0.5493230174081238,
+        "pixels": 2,
+        "time": 29.833
+      },
+      {
+        "progress": 0.5705996131528046,
+        "pixels": 11,
+        "time": 29.9
+      },
+      {
+        "progress": 0.5764023210831721,
+        "pixels": 3,
+        "time": 30.333
+      },
+      {
+        "progress": 0.5822050290135397,
+        "pixels": 3,
+        "time": 30.9
+      },
+      {
+        "progress": 0.5880077369439072,
+        "pixels": 3,
+        "time": 31.983
+      },
+      {
+        "progress": 0.5899419729206963,
+        "pixels": 1,
+        "time": 32.567
+      },
+      {
+        "progress": 0.5918762088974855,
+        "pixels": 1,
+        "time": 33.35
+      },
+      {
+        "progress": 0.6054158607350097,
+        "pixels": 7,
+        "time": 34.217
+      },
+      {
+        "progress": 0.6228239845261122,
+        "pixels": 9,
+        "time": 34.433
+      },
+      {
+        "progress": 0.6286266924564796,
+        "pixels": 3,
+        "time": 34.783
+      },
+      {
+        "progress": 0.6460348162475822,
+        "pixels": 9,
+        "time": 35
+      },
+      {
+        "progress": 0.6518375241779497,
+        "pixels": 3,
+        "time": 35.367
+      },
+      {
+        "progress": 0.655705996131528,
+        "pixels": 2,
+        "time": 35.583
+      },
+      {
+        "progress": 0.6615087040618955,
+        "pixels": 3,
+        "time": 35.933
+      },
+      {
+        "progress": 0.6673114119922631,
+        "pixels": 3,
+        "time": 36.15
+      },
+      {
+        "progress": 0.6711798839458414,
+        "pixels": 2,
+        "time": 36.517
+      },
+      {
+        "progress": 0.6769825918762089,
+        "pixels": 3,
+        "time": 36.733
+      },
+      {
+        "progress": 0.688588007736944,
+        "pixels": 6,
+        "time": 37.167
+      },
+      {
+        "progress": 0.7059961315280464,
+        "pixels": 9,
+        "time": 37.233
+      },
+      {
+        "progress": 0.7234042553191489,
+        "pixels": 9,
+        "time": 37.65
+      },
+      {
+        "progress": 0.7253384912959381,
+        "pixels": 1,
+        "time": 37.767
+      },
+      {
+        "progress": 0.7272727272727273,
+        "pixels": 1,
+        "time": 38.467
+      },
+      {
+        "progress": 0.7350096711798839,
+        "pixels": 4,
+        "time": 38.85
+      },
+      {
+        "progress": 0.7369439071566731,
+        "pixels": 1,
+        "time": 39.75
+      },
+      {
+        "progress": 0.7504835589941973,
+        "pixels": 7,
+        "time": 40.683
+      },
+      {
+        "progress": 0.7562862669245648,
+        "pixels": 3,
+        "time": 41.267
+      },
+      {
+        "progress": 0.7620889748549323,
+        "pixels": 3,
+        "time": 41.85
+      },
+      {
+        "progress": 0.7794970986460348,
+        "pixels": 9,
+        "time": 42.35
+      },
+      {
+        "progress": 0.781431334622824,
+        "pixels": 1,
+        "time": 42.417
+      },
+      {
+        "progress": 0.7891682785299807,
+        "pixels": 4,
+        "time": 42.883
+      },
+      {
+        "progress": 0.7930367504835589,
+        "pixels": 2,
+        "time": 43
+      },
+      {
+        "progress": 0.8104448742746615,
+        "pixels": 9,
+        "time": 43.233
+      },
+      {
+        "progress": 0.816247582205029,
+        "pixels": 3,
+        "time": 43.717
+      },
+      {
+        "progress": 0.8181818181818181,
+        "pixels": 1,
+        "time": 43.783
+      },
+      {
+        "progress": 0.8259187620889749,
+        "pixels": 4,
+        "time": 44.283
+      },
+      {
+        "progress": 0.8297872340425532,
+        "pixels": 2,
+        "time": 44.933
+      },
+      {
+        "progress": 0.8355899419729207,
+        "pixels": 3,
+        "time": 45.367
+      },
+      {
+        "progress": 0.851063829787234,
+        "pixels": 8,
+        "time": 45.8
+      },
+      {
+        "progress": 0.8684719535783365,
+        "pixels": 9,
+        "time": 48.383
+      },
+      {
+        "progress": 0.874274661508704,
+        "pixels": 3,
+        "time": 48.967
+      },
+      {
+        "progress": 0.8878143133462282,
+        "pixels": 7,
+        "time": 49.383
+      },
+      {
+        "progress": 0.8897485493230174,
+        "pixels": 1,
+        "time": 49.75
+      },
+      {
+        "progress": 0.8916827852998066,
+        "pixels": 1,
+        "time": 50.7
+      },
+      {
+        "progress": 0.8936170212765957,
+        "pixels": 1,
+        "time": 50.917
+      },
+      {
+        "progress": 0.9090909090909091,
+        "pixels": 8,
+        "time": 51.283
+      },
+      {
+        "progress": 0.9264990328820116,
+        "pixels": 9,
+        "time": 51.983
+      },
+      {
+        "progress": 0.9284332688588007,
+        "pixels": 1,
+        "time": 52.2
+      },
+      {
+        "progress": 0.9342359767891683,
+        "pixels": 3,
+        "time": 52.517
+      },
+      {
+        "progress": 0.9381044487427466,
+        "pixels": 2,
+        "time": 53
+      },
+      {
+        "progress": 0.9400386847195358,
+        "pixels": 1,
+        "time": 54.117
+      },
+      {
+        "progress": 0.9458413926499033,
+        "pixels": 3,
+        "time": 54.65
+      },
+      {
+        "progress": 0.9613152804642167,
+        "pixels": 8,
+        "time": 55.383
+      },
+      {
+        "progress": 0.9690522243713733,
+        "pixels": 4,
+        "time": 55.9
+      },
+      {
+        "progress": 0.9748549323017408,
+        "pixels": 3,
+        "time": 56.283
+      },
+      {
+        "progress": 0.97678916827853,
+        "pixels": 1,
+        "time": 57.117
+      },
+      {
+        "progress": 0.9787234042553191,
+        "pixels": 1,
+        "time": 58.067
+      },
+      {
+        "progress": 0.9806576402321083,
+        "pixels": 1,
+        "time": 58.1
+      },
+      {
+        "progress": 0.9825918762088974,
+        "pixels": 1,
+        "time": 60.1
+      },
+      {
+        "progress": 0.988394584139265,
+        "pixels": 3,
+        "time": 61.033
+      },
+      {
+        "progress": 0.9903288201160542,
+        "pixels": 1,
+        "time": 61.717
+      },
+      {
+        "progress": 0.9980657640232108,
+        "pixels": 4,
+        "time": 62.65
+      },
+      {
+        "progress": 1,
+        "pixels": 1,
+        "time": 65.583
+      }
+    ],
+    "usedRevives": 0,
+    "stageSamples": [
+      15,
+      18,
+      23,
+      16,
+      18,
+      41
+    ],
+    "usedProps": 0,
+    "propLog": []
+  }
+}
