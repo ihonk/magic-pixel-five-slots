@@ -1,82 +1,33 @@
-// Art-only previews. Does not generate, simulate, or replace campaign levels.
+// Art-only asset build. Never loads game, worker, solver or verification code.
 import fs from 'node:fs';
+import {deflateSync} from 'node:zlib';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {foods,drawFood} from './snack-art-natural.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.join(root,'snacks/art-study');fs.mkdirSync(out,{recursive:true});
 const colors={R:'#c6383f',B:'#3d8fe0',G:'#81c94b',Y:'#efc53f',P:'#e2449b'};
-function candy(){
- const m=Array.from({length:36},()=>Array(36).fill('.'));
- for(let y=0;y<36;y++)for(let x=0;x<36;x++){
-  if(x>=16&&x<=18&&y>=22&&y<=34)m[y][x]='Y';
-  const dx=x-17,dy=y-13,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
-  if(r>11.7)continue;
-  const swirl=Math.sin(a-r*.67+.7);
-  m[y][x]=swirl>.40?'Y':swirl<-.25?'R':'P';
-  if(r<1.5)m[y][x]='P';
-  // A short, curved glint follows the candy shell.
-  if(r>8.7&&r<9.6&&a>-2.75&&a<-1.72)m[y][x]='Y';
- }
- return m.map(row=>row.join(''));
-}
-function donut(){
- const m=Array.from({length:36},()=>Array(36).fill('.'));
- for(let y=0;y<36;y++)for(let x=0;x<36;x++){
-  const dx=(x-17.5)/14.5,dy=(y-17.5)/12.8,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
-  if(r>1||r<.32+.025*Math.sin(a*3))continue;
-  m[y][x]='Y';
-  const rim=.86+.07*Math.sin(a*5+.4)+.025*Math.cos(a*3);
-  if(r<rim&&r>.37+.025*Math.sin(a*4)){
-   m[y][x]='P';
-   // Three curling berry-sauce ribbons, each following the icing surface.
-   const ribbon=Math.sin(a*3+r*6+Math.sin(a*2)*.7);
-   if(ribbon>.70)m[y][x]='R';
-  }
- }
- // Scattered small sugar glints rather than a repeated grid of sprinkles.
- for(const [cx,cy,angle] of [[10,10,-.5],[23,9,.6],[29,17,1.1],[23,26,-.8],[10,25,.5],[6,18,1.0]]){
-  for(let y=cy-2;y<=cy+2;y++)for(let x=cx-2;x<=cx+2;x++){
-   const u=(x-cx)*Math.cos(angle)+(y-cy)*Math.sin(angle),v=-(x-cx)*Math.sin(angle)+(y-cy)*Math.cos(angle);
-   if(u*u/2.3+v*v/.6<=1&&m[y]?.[x]&&m[y][x]!=='.')m[y][x]='Y';
-  }
- }
- return m.map(row=>row.join(''));
-}
-function pizza(){
- const m=Array.from({length:36},()=>Array(36).fill('.'));
- const tri=(x,y,a,b,c)=>{
-  const side=(p,q)=>(x-q[0])*(p[1]-q[1])-(p[0]-q[0])*(y-q[1]);
-  const s=[side(a,b),side(b,c),side(c,a)];return s.every(v=>v>=0)||s.every(v=>v<=0);
- };
- for(let y=0;y<36;y++)for(let x=0;x<36;x++){
-  if(!tri(x,y,[4,5],[32,12],[12,33]))continue;
-  m[y][x]='Y';
-  const cheeseTop=8+(x-5)*.26+.65*Math.sin(x*.65);
-  if(y>cheeseTop&&tri(x,y,[6,7],[30,13],[12,31])){
-   m[y][x]='R';
-   // Melted cheese makes adjoining lobes and curved edges over the sauce.
-   const blobs=[[12,13,6,3.9],[23,15,5.4,3.3],[15,21,5.7,4.2],[13,27,2.8,3.5]];
-   for(const [cx,cy,rx,ry] of blobs)if(((x-cx)/rx)**2+((y-cy)/ry)**2<1+.1*Math.sin(x+y))m[y][x]='Y';
-  }
- }
- for(const [cx,cy,r] of [[12,14,2.8],[23,15,2.4],[15,23,2.8]]){
-  for(let y=0;y<36;y++)for(let x=0;x<36;x++)if(m[y][x]!=='.'&&Math.hypot(x-cx,y-cy)<r+.18*Math.sin(x*2+y))m[y][x]='R';
- }
- for(const [cx,cy] of [[19,12],[11,21],[19,20]]){
-  for(let y=0;y<36;y++)for(let x=0;x<36;x++){
-   const dx=(x-cx)/2.5,dy=(y-cy)/1.7,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
-   if(m[y][x]!=='.'&&r>.55&&r<1.05&&a>-.9&&a<2.4)m[y][x]='G';
-  }
- }
- return m.map(row=>row.join(''));
-}
 const original=JSON.parse(fs.readFileSync(path.join(root,'snacks/levels.json'),'utf8'));
-const studies=[{name:'棒棒糖',key:'lollipop',map:candy(),index:0,note:'连续旋涡绕向中心，色带宽度随半径变化。'},
- {name:'甜甜圈',key:'donut',map:donut(),index:4,note:'起伏糖霜边缘、弧形莓酱和分散糖粒。'},
- {name:'披萨',key:'pizza',map:pizza(),index:6,note:'融化芝士、圆形配料与弯曲青椒形成自然色区。'}];
+const notes={lollipop:'连续旋涡绕向中心，色带宽度随半径变化。',popsicle:'果浆与奶油在冰棒中弯曲交融。',onigiri:'圆润饭团、海苔折边与梅子馅。',fries:'保留薯条轮廓，纸盒改用弧形标记。',donut:'起伏糖霜边缘、弧形莓酱和分散糖粒。',cupcake:'堆叠奶油、弧形莓酱和卷曲纸杯装饰。',pizza:'融化芝士、圆形配料与弯曲青椒。',burger:'圆拱面包、起伏生菜和自然垂落的芝士。',hotdog:'椭圆香肠配弯曲芥末酱。',waffle:'错落圆角凹窝与流动糖浆。',cake:'波浪夹层、奶油滴落与草莓。',icecream:'不同口味的圆润冰淇淋球和滴落边缘。',sushi:'椭圆切面、饭粒与海苔包裹层。',bun:'顶部聚拢的弯曲褶皱。',corn:'错落圆润玉米粒与弯曲叶片。',hawthorn:'独立糖球配弧形糖衣高光。',cookie:'自然饼干边缘与大小不同的巧克力块。',pudding:'焦糖淋面、滴落酱汁与弧形反光。',popcorn:'圆润爆米花与纸盒旋纹。',takoyaki:'酱汁斑块、弧形蛋黄酱与海苔碎。'};
+const studies=foods.map(([name,key],index)=>({name,key,map:drawFood(key,index<5?0:index<10?1:2),index,note:notes[key]}));
 const svg=map=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" shape-rendering="crispEdges">'+map.flatMap((row,y)=>[...row].flatMap((c,x)=>c==='.'?[]:[`<rect x="${x}" y="${y}" width="1" height="1" fill="${colors[c]}"/>`])).join('')+'</svg>';
 for(const item of studies){fs.writeFileSync(path.join(out,item.key+'.svg'),svg(item.map));fs.writeFileSync(path.join(out,item.key+'-before.svg'),svg(original[item.index].map));}
 fs.writeFileSync(path.join(out,'maps.json'),JSON.stringify(studies.map(({name,key,map})=>({name,key,map})),null,2)+'\n');
-const cards=studies.map(s=>`<section><header><h2>${s.name}</h2><p>${s.note}</p></header><div class="pair"><figure><img src="${s.key}-before.svg" alt="${s.name}原网格分区"><figcaption>原版 · 网格切色</figcaption></figure><figure><img src="${s.key}.svg" alt="${s.name}自然分区草图"><figcaption>新版 · 食物结构分区</figcaption></figure></div></section>`).join('');
-fs.writeFileSync(path.join(out,'index.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>食物图案 · 自然分区草图</title><style>*{box-sizing:border-box}body{margin:0;background:#faf3e8;color:#49312d;font:16px/1.65 system-ui}main{max-width:900px;margin:auto;padding:30px 20px}h1{font-size:30px;margin-bottom:10px}h2{margin:0}p{color:#806253;margin-top:4px}section{background:#fffdf7;border:1px solid #e4d2bc;border-radius:20px;padding:22px;margin-top:22px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0}img{width:100%;background:#f1e4d2;border-radius:14px;image-rendering:pixelated}figcaption{padding:8px 0;color:#806253;font-size:14px}small{color:#9d5d48}footer{margin-top:28px;color:#806253;font-size:14px}@media(max-width:500px){main{padding:20px 14px}section{padding:16px}.pair{gap:10px}h1{font-size:26px}figcaption{font-size:12px}}</style><main><small>ART STUDY / 36 × 36</small><h1>让颜色长在食物上</h1><p>三张自然分区美术草图，保留游戏现有颜色。<br>仅用于确认视觉方向，尚未生成可玩关卡或验证难度。</p>${cards}<footer>当前二十关保持原样。风格确认后，再调整连通结构、队列与难度，制作正式关卡。<br><a href="../">返回当前二十关</a></footer></main></html>`);
-console.log('Wrote three art-only comparisons to snacks/art-study/');
+// Dependency-free PNG overview, rendered directly from the same pixel maps.
+const width=1000,height=800,rgb=Buffer.alloc(width*height*3);
+for(let i=0;i<rgb.length;i+=3){rgb[i]=250;rgb[i+1]=243;rgb[i+2]=232;}
+function block(x,y,w,h,color){const c=color.match(/../g).map(v=>parseInt(v,16));for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++){const p=(yy*width+xx)*3;rgb[p]=c[0];rgb[p+1]=c[1];rgb[p+2]=c[2];}}
+const digits=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001001001','111101111101111','111101111001111'];
+for(const [i,item] of studies.entries()){
+ const ox=i%5*200+26,oy=Math.floor(i/5)*200+8;
+ item.map.forEach((row,y)=>[...row].forEach((c,x)=>{if(colors[c])block(ox+x*4,oy+y*4,4,4,colors[c].slice(1));}));
+ [...String(i+1).padStart(2,'0')].forEach((n,j)=>[...digits[Number(n)]].forEach((bit,k)=>{if(bit==='1')block(ox+j*10+k%3*2,oy+156+Math.floor(k/3)*2,2,2,'806253');}));
+}
+function crc(buffer){let c=0xffffffff;for(const b of buffer){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;}
+function chunk(type,data){const t=Buffer.from(type),size=Buffer.alloc(4),sum=Buffer.alloc(4);size.writeUInt32BE(data.length);sum.writeUInt32BE(crc(Buffer.concat([t,data])));return Buffer.concat([size,t,data,sum]);}
+const header=Buffer.alloc(13);header.writeUInt32BE(width);header.writeUInt32BE(height,4);header[8]=8;header[9]=2;
+const scan=Buffer.alloc(height*(width*3+1));for(let y=0;y<height;y++)rgb.copy(scan,y*(width*3+1)+1,y*width*3,(y+1)*width*3);
+fs.writeFileSync(path.join(out,'comparison.png'),Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',deflateSync(scan)),chunk('IEND',Buffer.alloc(0))]));
+const cards=studies.map(s=>`<article><header><span class="number">${String(s.index+1).padStart(2,'0')}</span><h2>${s.name}</h2></header><div class="pair"><figure><img src="${s.key}-before.svg" alt="${s.name}原分区"><figcaption>原版</figcaption></figure><figure><img src="${s.key}.svg" alt="${s.name}自然分区新版"><figcaption>新版</figcaption></figure></div><p>${s.note}</p></article>`).join('');
+fs.writeFileSync(path.join(out,'index.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>20 张食物图案 · 自然分区</title><style>*{box-sizing:border-box}body{margin:0;background:#faf3e8;color:#49312d;font:16px/1.65 system-ui}main{max-width:1120px;margin:auto;padding:36px 24px}h1{font-size:34px;margin-bottom:10px}.intro{max-width:760px}.intro p{color:#806253}.notice{padding:12px 18px;background:#f1e4d2;border-radius:12px;color:#79543e;font-size:14px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}article{background:#fffdf7;border:1px solid #e4d2bc;border-radius:20px;padding:20px}article header{display:flex;align-items:center;gap:10px;margin-bottom:14px}h2{font-size:21px;margin:0}.number{font-size:13px;color:#a7684b}article p{font-size:14px;color:#806253;margin:8px 0 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}img{width:100%;background:#f1e4d2;border-radius:12px;image-rendering:pixelated}figcaption{padding:4px 0;color:#806253;font-size:13px}small{color:#9d5d48;letter-spacing:2px}footer{margin-top:28px;color:#806253;font-size:14px}a{color:#9a4337}@media(max-width:650px){main{padding:24px 14px}.gallery{grid-template-columns:1fr;gap:16px}article{padding:16px}h1{font-size:28px}}</style><main><div class="intro"><small>FOOD ART / 36 × 36</small><h1>让颜色长在食物上</h1><p>20 张食物图案采用旋涡、糖霜、夹层、配料与自然色块。每张左侧为当前游戏图案，右侧为新版美术。</p><div class="notice">本页为美术预览。新版尚未用于可玩关卡，也未验证可解性或难度；当前已发布关卡保持原样。</div></div><div class="gallery">${cards}</div><footer><a href="maps.json" download>下载新版像素图案数据</a> · <a href="comparison.png">查看总览图</a> · <a href="../">返回当前可玩二十关</a></footer></main></html>`);
+console.log('Built twenty art-only comparisons. Campaign files are unchanged.');
