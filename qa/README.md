@@ -39,6 +39,7 @@ node qa/snacks.mjs
 
 ```sh
 node qa/accept-levels.mjs
+node qa/accept-levels.mjs --search --out /tmp/magic-fever-searched.json
 node qa/accept-levels.mjs snacks/levels/01.json --search --out /tmp/level-01-report.json
 node qa/accept-levels.mjs /path/to/levels.json --out /tmp/levels-report.json
 ```
@@ -66,3 +67,9 @@ node qa/accept-levels.mjs /path/to/levels.json --out /tmp/levels-report.json
 `generator-ui.mjs` 用轻量 DOM 和 Worker 替身实际运行工坊脚本，检查进度、结果按钮、取消与错误路径，并验证导出的 JSON 与试玩链接。生成器规则测试还检查实测节奏门槛：先易后难、先难后易、难易穿插及平稳推进；当 12 个候选均不符合目标节奏时，Worker 返回错误，不输出未经验证的关卡。压力曲线按消除进度六段中的较高压力样本计算。
 
 `locks.mjs` 用正式游戏运行自定义小关卡，检查最近下方遮挡、锁颜色、逐发扣血与命中预留、锁未解时禁止胜利、解锁后仍需清除内部像素、重开复位，以及绑定法师共同离场。规则测试还检查锁区隔断同色连通与引信；生成器测试用真实 Worker 验证带锁关卡的 24 个候选，并独立回放操作直到全部锁与像素清空。生成候选的弹药预算须覆盖锁外和各锁内的同色原子区域，再加开锁击数；包括固定四锁三击样例。集成测试包含默认第四关的锁区挑战。
+
+## 自然分区关卡包
+
+`qa/snacks.mjs` 检查二十张正式地图与已确认自然图案一致、单关/启动数据一致、按种子重建配弹及队列、60 个候选的配弹偏好记录、绑定与锁区递进，并逐关独立回放。自然色块可能跳过消除进度段：`verification.observedPressure` 对缺段使用 `null`，`rhythmStatus` 为 `insufficient-coverage`，不再要求旧图的六段全覆盖或把补值当实测。章节压力使用有样本进度段的 P75 均值（`observed-bin-p75-v1`），不能直接与旧版补值后的六段均值比较。
+
+低同色需求图案保留少弹药法师；不补无用弹药、不切碎食物。若已验证且压力在章节范围内的候选能达到四至五发占多数，优先选用；候选统计只覆盖固定 60 次预算，不代表穷尽全部关卡配置。分支难度、真人难度及手机视觉仍未验收。

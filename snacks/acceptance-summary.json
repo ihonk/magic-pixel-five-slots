@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "artVersion": "natural-2",
+  "scope": "No-prop, no-revive solvability; saved trace and fresh heuristic search each independently replayed. Difficulty, visuals and touch are not accepted.",
+  "engineHashes": {
+    "game.js": "1978f20bb330b02488bcb828f273e08b1d4870ee48d1b5f13f38770129bbfe33",
+    "level-core.js": "0a8df5e5512d8c7204578c13e8c60efa7ac6f0026b4dc6a7842434c9fc4dae1d",
+    "generator-worker.js": "a8b1c330d02f742deda077f64cb8875a2a6a261f00fd6f4253c5105312abe4ed"
+  },
+  "pressureMetricVersion": "observed-bin-p75-v1",
+  "difficultyStatus": "not-assessed",
+  "runs": [
+    {
+      "mode": "recorded",
+      "createdAt": "2026-11-29T04:09:00.189Z",
+      "command": "node qa/accept-levels.mjs --out /tmp/magic-fever-natural-recorded.json",
+      "summary": {
+        "total": 20,
+        "passed": 20
+      },
+      "changeFrames": 404,
+      "levels": [
+        {
+          "index": 1,
+          "name": "棒棒糖",
+          "status": "passed",
+          "levelHash": "b8918142aaf77269a6b24db486fbb3d2abbe431448145acb81e60e615bbeaa12",
+          "seconds": 61.516666666666666,
+          "actions": 10,
+          "changeFrames": 43
+        },
+        {
+          "index": 2,
+          "name": "冰棒",
+          "status": "passed",
+          "levelHash": "80c2ddc0c464951948d1156049764894ab53d5d1b698040a25bd8e67d4eaf985",
+          "seconds": 14.45,
+          "actions": 3,
+          "changeFrames": 10
+        },
+        {
+          "index": 3,
+          "name": "三角饭团",
+          "status": "passed",
+          "levelHash": "c13e8e18bb8d64af951cea49e0bdea06765f3491e33b20c73afe8046b9f2f438",
+          "seconds": 9,
+          "actions": 4,
+          "changeFrames": 8
+        },
+        {
+          "index": 4,
+          "name": "薯条",
+          "status": "passed",
+          "levelHash": "5bfaf9278dd4dc379976407154becae8348a52828e19d81541adbaba33eb4f48",
+          "seconds": 15.683333333333334,
+          "actions": 4,
+          "changeFrames": 9
+        },
+        {
+          "index": 5,
+          "name": "甜甜圈",
+          "status": "passed",
+          "levelHash": "30897eed20af108272acfca2f2033e68ede1d9eb49df8a6f6ce83bedd805f692",
+          "seconds": 41.88333333333333,
+          "actions": 6,
+          "changeFrames": 23
+        },
+        {
+          "index": 6,
+          "name": "纸杯蛋糕",
+          "status": "passed",
+          "levelHash": "b891ee1b641f741568b1d0016488c6638bb91aa9b8509b347c0d0bed8f8002ef",
+          "seconds": 7.15,
+          "actions": 4,
+          "changeFrames": 8
+        },
+        {
+          "index": 7,
+          "name": "披萨切片",
+          "status": "passed",
+          "levelHash": "84450dcc9a4cd044dd84257aad14273ee3e8f8696e4ff1867cfcb5e1a3456b44",
+          "seconds": 14.716666666666667,
+          "actions": 7,
+          "changeFrames": 32
+        },
+        {
+          "index": 8,
+          "name": "汉堡",
+          "status": "passed",
+          "levelHash": "54db017a91971e99dbab42200b3cc02ff54572364b7fac04610faa5cf092021e",
+          "seconds": 14.4,
+          "actions": 3,
+          "changeFrames": 11
+        },
+        {
+          "index": 9,
+          "name": "热狗",
+          "status": "passed",
+          "levelHash": "1974f16b97040a450cd40e9c8461cd535eba0c85d045611baa1dfeef021ea68f",
+          "seconds": 6.883333333333334,
+          "actions": 3,
+          "changeFrames": 7
+        },
+        {
+          "index": 10,
+          "name": "华夫饼",
+          "status": "passed",
+          "levelHash": "82b36bbd4d7eb642c38ad6613464064224960f888ff4513f481ebcc095b66d31",
+          "seconds": 9.916666666666666,
+          "actions": 4,
+          "changeFrames": 17
+        },
+        {
+          "index": 11,
+          "name": "草莓蛋糕",
+          "status": "passed",
+          "levelHash": "0b8893bc2f45ee3f2538031dec5ccef372ac395dc1e0f067b9e13602c52f9052",
+          "seconds": 24.35,
+          "actions": 4,
+          "changeFrames": 17
+        },
+        {
+          "index": 12,
+          "name": "冰淇淋",
+          "status": "passed",
+          "levelHash": "110a1d0cbb11f68272f80679707939d1b75faffa2c7f54dadc82b8f3bab87296",
+          "seconds": 16.633333333333333,
+          "actions": 6,
+          "changeFrames": 19
+        },
+        {
+          "index": 13,
+          "name": "寿司卷",
+          "status": "passed",
+          "levelHash": "6baef636dd1239e7dfa5082a1991f6b6bdcf8346ca47c7a4a48b1df99852ab5a",
+          "seconds": 23.383333333333333,
+          "actions": 4,
+          "changeFrames": 16
+        },
+        {
+          "index": 14,
+          "name": "包子",
+          "status": "passed",
+          "levelHash": "ec39ae301fcfc4b06f7708056b269d6c5735c57add8147d03252124c988e6a75",
+          "seconds": 20.383333333333333,
+          "actions": 3,
+          "changeFrames": 9
+        },
+        {
+          "index": 15,
+          "name": "玉米棒",
+          "status": "passed",
+          "levelHash": "e8d9cec1115410d6ec8de392b40a6de130cd71a17f35800f3fa7df1c1bf089fd",
+          "seconds": 18.866666666666667,
+          "actions": 9,
+          "changeFrames": 37
+        },
+        {
+          "index": 16,
+          "name": "糖葫芦",
+          "status": "passed",
+          "levelHash": "551ca99bacd016dc2451e23228b50f29b707c62e1ebd70d3b426ab1b651301dd",
+          "seconds": 31.216666666666665,
+          "actions": 4,
+          "changeFrames": 17
+        },
+        {
+          "index": 17,
+          "name": "曲奇饼",
+          "status": "passed",
+          "levelHash": "0af8695631ab45cc554d416f0022a31f93e15629a9c1987267242efd3c4cec51",
+          "seconds": 10.916666666666666,
+          "actions": 5,
+          "changeFrames": 24
+        },
+        {
+          "index": 18,
+          "name": "布丁",
+          "status": "passed",
+          "levelHash": "c2e916211e5cd12e5b69c0b82b42b29d6e49d157c3594cbf53e26d708644e390",
+          "seconds": 25.6,
+          "actions": 3,
+          "changeFrames": 13
+        },
+        {
+          "index": 19,
+          "name": "爆米花",
+          "status": "passed",
+          "levelHash": "70ccf7f2d4bb4075414f4542792437c25bc3c517f78ccb52e184bc905545e742",
+          "seconds": 22.05,
+          "actions": 9,
+          "changeFrames": 40
+        },
+        {
+          "index": 20,
+          "name": "章鱼烧",
+          "status": "passed",
+          "levelHash": "80ebb69dd9ec2224b0115dc7f354e308bd36ff1d898ae65ebe7628bd14c2e7ae",
+          "seconds": 31.85,
+          "actions": 10,
+          "changeFrames": 44
+        }
+      ]
+    },
+    {
+      "mode": "searched",
+      "createdAt": "2026-11-29T04:09:00.188Z",
+      "command": "node qa/accept-levels.mjs --search --out /tmp/magic-fever-natural-searched.json",
+      "summary": {
+        "total": 20,
+        "passed": 20
+      },
+      "changeFrames": 398,
+      "levels": [
+        {
+          "index": 1,
+          "name": "棒棒糖",
+          "status": "passed",
+          "levelHash": "b8918142aaf77269a6b24db486fbb3d2abbe431448145acb81e60e615bbeaa12",
+          "seconds": 20.916666666666668,
+          "actions": 10,
+          "changeFrames": 41
+        },
+        {
+          "index": 2,
+          "name": "冰棒",
+          "status": "passed",
+          "levelHash": "80c2ddc0c464951948d1156049764894ab53d5d1b698040a25bd8e67d4eaf985",
+          "seconds": 9.066666666666666,
+          "actions": 3,
+          "changeFrames": 10
+        },
+        {
+          "index": 3,
+          "name": "三角饭团",
+          "status": "passed",
+          "levelHash": "c13e8e18bb8d64af951cea49e0bdea06765f3491e33b20c73afe8046b9f2f438",
+          "seconds": 7.033333333333333,
+          "actions": 4,
+          "changeFrames": 7
+        },
+        {
+          "index": 4,
+          "name": "薯条",
+          "status": "passed",
+          "levelHash": "5bfaf9278dd4dc379976407154becae8348a52828e19d81541adbaba33eb4f48",
+          "seconds": 8.483333333333333,
+          "actions": 4,
+          "changeFrames": 9
+        },
+        {
+          "index": 5,
+          "name": "甜甜圈",
+          "status": "passed",
+          "levelHash": "30897eed20af108272acfca2f2033e68ede1d9eb49df8a6f6ce83bedd805f692",
+          "seconds": 16.95,
+          "actions": 6,
+          "changeFrames": 22
+        },
+        {
+          "index": 6,
+          "name": "纸杯蛋糕",
+          "status": "passed",
+          "levelHash": "b891ee1b641f741568b1d0016488c6638bb91aa9b8509b347c0d0bed8f8002ef",
+          "seconds": 7.683333333333334,
+          "actions": 4,
+          "changeFrames": 8
+        },
+        {
+          "index": 7,
+          "name": "披萨切片",
+          "status": "passed",
+          "levelHash": "84450dcc9a4cd044dd84257aad14273ee3e8f8696e4ff1867cfcb5e1a3456b44",
+          "seconds": 14.383333333333333,
+          "actions": 7,
+          "changeFrames": 32
+        },
+        {
+          "index": 8,
+          "name": "汉堡",
+          "status": "passed",
+          "levelHash": "54db017a91971e99dbab42200b3cc02ff54572364b7fac04610faa5cf092021e",
+          "seconds": 14.4,
+          "actions": 3,
+          "changeFrames": 11
+        },
+        {
+          "index": 9,
+          "name": "热狗",
+          "status": "passed",
+          "levelHash": "1974f16b97040a450cd40e9c8461cd535eba0c85d045611baa1dfeef021ea68f",
+          "seconds": 5.8,
+          "actions": 3,
+          "changeFrames": 8
+        },
+        {
+          "index": 10,
+          "name": "华夫饼",
+          "status": "passed",
+          "levelHash": "82b36bbd4d7eb642c38ad6613464064224960f888ff4513f481ebcc095b66d31",
+          "seconds": 8.366666666666667,
+          "actions": 4,
+          "changeFrames": 15
+        },
+        {
+          "index": 11,
+          "name": "草莓蛋糕",
+          "status": "passed",
+          "levelHash": "0b8893bc2f45ee3f2538031dec5ccef372ac395dc1e0f067b9e13602c52f9052",
+          "seconds": 10.1,
+          "actions": 4,
+          "changeFrames": 16
+        },
+        {
+          "index": 12,
+          "name": "冰淇淋",
+          "status": "passed",
+          "levelHash": "110a1d0cbb11f68272f80679707939d1b75faffa2c7f54dadc82b8f3bab87296",
+          "seconds": 16.633333333333333,
+          "actions": 6,
+          "changeFrames": 19
+        },
+        {
+          "index": 13,
+          "name": "寿司卷",
+          "status": "passed",
+          "levelHash": "6baef636dd1239e7dfa5082a1991f6b6bdcf8346ca47c7a4a48b1df99852ab5a",
+          "seconds": 10.2,
+          "actions": 4,
+          "changeFrames": 17
+        },
+        {
+          "index": 14,
+          "name": "包子",
+          "status": "passed",
+          "levelHash": "ec39ae301fcfc4b06f7708056b269d6c5735c57add8147d03252124c988e6a75",
+          "seconds": 12.033333333333333,
+          "actions": 3,
+          "changeFrames": 9
+        },
+        {
+          "index": 15,
+          "name": "玉米棒",
+          "status": "passed",
+          "levelHash": "e8d9cec1115410d6ec8de392b40a6de130cd71a17f35800f3fa7df1c1bf089fd",
+          "seconds": 19.966666666666665,
+          "actions": 9,
+          "changeFrames": 36
+        },
+        {
+          "index": 16,
+          "name": "糖葫芦",
+          "status": "passed",
+          "levelHash": "551ca99bacd016dc2451e23228b50f29b707c62e1ebd70d3b426ab1b651301dd",
+          "seconds": 10.566666666666666,
+          "actions": 4,
+          "changeFrames": 18
+        },
+        {
+          "index": 17,
+          "name": "曲奇饼",
+          "status": "passed",
+          "levelHash": "0af8695631ab45cc554d416f0022a31f93e15629a9c1987267242efd3c4cec51",
+          "seconds": 10.916666666666666,
+          "actions": 5,
+          "changeFrames": 24
+        },
+        {
+          "index": 18,
+          "name": "布丁",
+          "status": "passed",
+          "levelHash": "c2e916211e5cd12e5b69c0b82b42b29d6e49d157c3594cbf53e26d708644e390",
+          "seconds": 17.983333333333334,
+          "actions": 3,
+          "changeFrames": 12
+        },
+        {
+          "index": 19,
+          "name": "爆米花",
+          "status": "passed",
+          "levelHash": "70ccf7f2d4bb4075414f4542792437c25bc3c517f78ccb52e184bc905545e742",
+          "seconds": 22.05,
+          "actions": 9,
+          "changeFrames": 40
+        },
+        {
+          "index": 20,
+          "name": "章鱼烧",
+          "status": "passed",
+          "levelHash": "80ebb69dd9ec2224b0115dc7f354e308bd36ff1d898ae65ebe7628bd14c2e7ae",
+          "seconds": 31.616666666666667,
+          "actions": 10,
+          "changeFrames": 44
+        }
+      ]
+    }
+  ]
+}

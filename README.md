@@ -60,3 +60,5 @@ python3 tools/build-standalone.py
 首关地图来自用户提供的实现文件；该文件的内部注释注明地图依据录像提取。仓库未发现 AI 生成水印。
 
 项目保留 Three.js 的 MIT 版权与许可信息。`vendor/three.r147.min.js` 为 Three.js r147；其余项目内容的授权请以仓库内声明为准。
+
+二十关小吃包现采用确认过的自然分区图案，重新按同色区域与锁区需求配弹，并保持三章机制递进。生成工具为 `tools/build-snacks.mjs`，`tools/snack-art-natural.mjs` 是正式图案来源；旧图仅用于新旧对比。低需求图案允许少弹药例外，缺失进度段明确记录为未知，详见 [二十关设计与验收](docs/snack-campaign.md)。完整分支难度评估仍按设计稿待实现。
